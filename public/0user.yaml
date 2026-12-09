@@ -1,4 +1,4 @@
-name: John Doe
+name: Marcin Laskowski
 role: Software Engineer
 home:
   bio: Generalist software engineer focused on building reliable, maintainable systems — equally comfortable across the frontend, backend, and infrastructure layers.
@@ -7,16 +7,16 @@ spotify:
   enabled: true
   endpoint: https://spotify-np.wqqz.dev/
 site:
-  name: example.com
-  url: https://imwqqz.github.io
-  title: John Doe - Software Engineer
+  name: Marcin Laskowski
+  url: https://kingitpl.github.io/marcin-homepage/
+  title: Marcin Laskowski - Software Engineer
   description: Software engineer specializing in web applications, APIs, and cloud infrastructure
   locale: en_US
   ogImage: ""
 contacts:
   - label: email
-    text: john.doe@example.com
-    href: "mailto:john.doe@example.com"
+    text: marcin@praca.info
+    href: "mailto:marcin@praca.info"
   - label: github
     text: "@johndoe"
     href: https://github.com/johndoe
@@ -33,7 +33,7 @@ contacts:
     target: _blank
     rel: noopener noreferrer
 resume:
-  name: John Doe
+  name: Marcin Laskowski
   role: Software Engineer
   bio: Software engineer with a broad background across web applications, APIs, databases, and cloud infrastructure. Focused on clean architecture, automation, and shipping reliable software.
   downloads:

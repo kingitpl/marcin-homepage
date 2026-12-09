@@ -88,7 +88,7 @@ const processor = unified({
 })
 
 export default defineConfig({
-    site: 'https://imwqqz.github.io',
+    site: 'https://kingitpl.github.io',
     base,
     integrations: [react()],
     vite: {
