@@ -43,7 +43,7 @@ function linkClass(href: string) {
         {otherLanguages.map((language) => (
           <a href={localHref(language, languagePath)} hreflang={language}
             aria-label={`${copy.language} (${languageNames[language]})`}
-            class="shrink-0 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground">[{copy.languageLabel}: <span lang={language}>{language.toUpperCase()}</span>]</a>
+            class="shrink-0 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground">[{copy.languageLabel}: {locale.toUpperCase()}]</a>
         ))}
       </div>
       <span aria-hidden="true" class="hidden text-border sm:inline">|</span>
