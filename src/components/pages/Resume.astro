@@ -60,7 +60,7 @@ const { resume, contacts } = info;
                                     <span class="text-xs text-muted-foreground shrink-0">{exp.period}</span>
                                 </div>
                                 {exp.location && <p class="text-xs text-muted-foreground">{exp.location}</p>}
-                                <ul class="list-disc list-inside space-y-1 text-sm text-foreground/80">
+                                <ul class="list-disc list-outside ps-5 space-y-1 text-sm text-foreground/80">
                                     {exp.description.map((desc) => (
                                         <li class="text-pretty">{desc}</li>
                                     ))}

@@ -51,8 +51,6 @@ resume:
     - W pierwszych dwóch miesiącach zatrudniłem ponad 24 osoby, a w kolejnych trzech następne 25, w tym operatorów
       maszyn, księgowych, planistów produkcji, handlowców, specjalistów utrzymania ruchu, specjalistę IT i tłumacza
       języka koreańskiego.
-    - Opracowywałem i wdrażałem standardy HR. Przygotowywałem oceny roczne i siatki płac, prowadziłem rozmowy końcowe
-      i współtworzyłem wewnętrzne regulacje.
     - Ściśle współpracowałem z koreańskim kierownictwem firmy.
     - Ustandaryzowałem wdrażanie nowych pracowników i usprawniłem komunikację między HR a pozostałymi działami w
       okresie, gdy firma urosła z około 65 do ponad 110 pracowników.
@@ -93,37 +91,28 @@ resume:
     - Rekrutowałem pracowników produkcji, pracowników ochrony, operatorów maszyn i kierowców.
     - Wspierałem projekty zatrudnienia tymczasowego.
   skills:
-  - category: Języki programowania
+  - category: Języki
     items:
-    - TypeScript
-    - JavaScript
-    - Python
-    - Go
-    - SQL
-    - Bash
-  - category: Frameworki i biblioteki
-    items:
-    - React
-    - Node.js
-    - Express
-    - Astro
-    - Prisma
-    - Tailwind CSS
+    - Polski – ojczysty
+    - Angielski B2
+    - Rosyjski B1
   - category: Infrastruktura
     items:
-    - Docker
-    - Kubernetes
-    - AWS
-    - GCP
-    - Terraform
-    - CI/CD
+    - eRecruiter ATS
+    - Element ATS
+    - Traffit ATS
+    - Google Workspace
+    - Microsoft 365
+    - ChatGPT
+    - Claude
+    - Vercel
+    - Netlify
+    - GitHub
+    - GitLab
+    - Figma
   - category: Praktyki
     items:
-    - Testowanie
-    - Przegląd kodu
-    - Agile
-    - Obserwowalność
-    - Świadomość bezpieczeństwa
+    - Poufność
   education:
   - degree: Licencjat, Mediaworking / marketing internetowy
     institution: Collegium Da Vinci

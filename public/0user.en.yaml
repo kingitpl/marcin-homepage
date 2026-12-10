@@ -51,8 +51,6 @@ resume:
     - Hired more than 24 people in the first two months and another 25 in the following three months, including
       machine operators, accountants, production planners, sales staff, maintenance specialists, an IT specialist,
       and a Korean translator.
-    - Developed and implemented HR standards, prepared annual performance reviews and salary scales, conducted exit
-      interviews, and contributed to internal regulations.
     - Worked closely with the company’s Korean management.
     - Standardized onboarding and improved communication between HR and other departments as the company grew from
       about 65 employees to more than 110.
@@ -94,35 +92,26 @@ resume:
   skills:
   - category: Languages
     items:
-    - TypeScript
-    - JavaScript
-    - Python
-    - Go
-    - SQL
-    - Bash
-  - category: Frameworks & Libraries
-    items:
-    - React
-    - Node.js
-    - Express
-    - Astro
-    - Prisma
-    - Tailwind CSS
+    - Polish – native
+    - English B2
+    - Russian B1
   - category: Infrastructure
     items:
-    - Docker
-    - Kubernetes
-    - AWS
-    - GCP
-    - Terraform
-    - CI/CD
+    - eRecruiter ATS
+    - Element ATS
+    - Traffit ATS
+    - Google Workspace
+    - Microsoft 365
+    - ChatGPT
+    - Claude
+    - Vercel
+    - Netlify
+    - GitHub
+    - GitLab
+    - Figma
   - category: Practices
     items:
-    - Testing
-    - Code Review
-    - Agile
-    - Observability
-    - Security Awareness
+    - Confidentiality
   education:
   - degree: Bachelor’s degree in Mediaworking / Digital Marketing
     institution: Collegium Da Vinci
