@@ -24,13 +24,13 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
 ---
 
 <Base
-  title={`Synapsis - ${info.site.name}`}
-  description="A map of connections across every published note: citations, shared topics and the full archive by date."
+  title={`${info.synapsis.title} - ${info.site.name}`}
+  description={info.synapsis.description}
 >
   <section class="container mx-auto px-6 pt-16 pb-20">
     <div class="max-w-5xl mx-auto">
       <header class="mb-10">
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Synapsis</h1>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{info.synapsis.title}</h1>
         <p class="mt-3 text-base leading-relaxed text-muted-foreground">
           {plural(graph.nodes.length, 'note')} connected · {plural(citations, 'citation')} · {plural(affinities, 'link')} by affinity.
         </p>

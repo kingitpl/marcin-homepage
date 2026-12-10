@@ -1,20 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { Download, Shield, Briefcase, GraduationCap, Award } from '@lucide/astro';
-import { resume, contacts } from "../../lib/info";
+import { info, resume, contacts } from "../../lib/info";
 import { withBase } from "../../lib/paths";
 ---
 
-<Base title={`${resume.name} - Resume`}
-      description={`${resume.role} resume for ${resume.name}.`}>
+<Base title={`${info.name} - ${resume.labels.title}`}
+      description={`${info.role} · ${info.name}`}>
 
     <section class="container mx-auto px-6 pt-16 pb-20 flex-grow flex flex-col justify-center">
         <div class="max-w-3xl mx-auto w-full">
-            <h1 class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">{resume.name}</h1>
-            <p class="mb-6 text-lg md:text-xl text-muted-foreground">{resume.role}</p>
+            <h1 class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">{info.name}</h1>
+            <p class="mb-6 text-lg md:text-xl text-muted-foreground">{info.role}</p>
 
             <h2 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                Connect
+                {resume.labels.connect}
             </h2>
 
             <div class="mb-10 p-4 border border-border/70 bg-card rounded-lg">
@@ -35,7 +35,7 @@ import { withBase } from "../../lib/paths";
                             class="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-foreground text-background hover:bg-foreground/90 transition-colors"
                         >
                             <span aria-hidden="true" class="opacity-70">&gt; [</span>
-                            <Download size={14} /> Download CV
+                            <Download size={14} /> {resume.labels.download}
                             <span aria-hidden="true" class="opacity-40">]</span>
                         </a>
                     </div>
@@ -57,10 +57,10 @@ import { withBase } from "../../lib/paths";
 
             <div class="mb-10">
                 <h2 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                    Profile Summary
+                    {resume.labels.summary}
                 </h2>
-                <div lang="pl" class="space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
-                    {resume.bio.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+                <div lang={info.home.bioLanguage} class="space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
+                    {info.home.bio.trim().split(/\r?\n\s*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
                 </div>
             </div>
 
@@ -68,7 +68,7 @@ import { withBase } from "../../lib/paths";
                 <div class="mb-10">
                     <h2 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
                         <Briefcase size={14} class="text-muted-foreground" />
-                        <span>Experience</span>
+                        <span>{resume.labels.experience}</span>
                     </h2>
                     <div class="space-y-6">
                         {resume.experience.map((exp) => (
@@ -95,7 +95,7 @@ import { withBase } from "../../lib/paths";
                 <div class="mb-10">
                     <h2 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
                         <Shield size={14} class="text-muted-foreground" />
-                        <span>Technical Skills</span>
+                        <span>{resume.labels.skills}</span>
                     </h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {resume.skills.map((cat) => (
@@ -118,7 +118,7 @@ import { withBase } from "../../lib/paths";
                 <div class="mb-10">
                     <h2 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
                         <GraduationCap size={14} class="text-muted-foreground" />
-                        <span>Education</span>
+                        <span>{resume.labels.education}</span>
                     </h2>
                     <div class="space-y-4">
                         {resume.education.map((edu) => (
@@ -138,7 +138,7 @@ import { withBase } from "../../lib/paths";
                 <div class="mb-10">
                     <h2 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
                         <Award size={14} class="text-muted-foreground" />
-                        <span>Certifications</span>
+                        <span>{resume.labels.certifications}</span>
                     </h2>
                     <div class="space-y-4">
                         {resume.certifications.map((cert) => (

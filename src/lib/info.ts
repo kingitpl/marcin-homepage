@@ -9,7 +9,6 @@ export interface ContactLink {
 }
 
 export interface DownloadItem {
-    label: string;
     text: string;
     href: string;
     filename?: string;
@@ -42,9 +41,16 @@ export interface SkillCategory {
 }
 
 export interface ResumeData {
-    name: string;
-    role: string;
-    bio: string;
+    labels: {
+        title: string;
+        connect: string;
+        download: string;
+        summary: string;
+        experience: string;
+        skills: string;
+        education: string;
+        certifications: string;
+    };
     downloads: {
         cv: DownloadItem;
     };
@@ -64,7 +70,14 @@ export interface SiteMeta {
 }
 
 export interface HomeContent {
+    heading: string;
+    bioLanguage: string;
     bio: string;
+}
+
+interface PageCopy {
+    title: string;
+    description: string;
 }
 
 export interface SiteInfo {
@@ -74,6 +87,9 @@ export interface SiteInfo {
     contacts: ContactLink[];
     resume: ResumeData;
     home: HomeContent;
+    navigation: Record<'home' | 'archives' | 'synapsis' | 'resume', string>;
+    archive: PageCopy;
+    synapsis: PageCopy;
 }
 
 export const info: SiteInfo = rawSiteInfo as SiteInfo;

@@ -1,7 +1,9 @@
 name: Marcin Laskowski
-role: &profile-role HR Generalist / Talent Acquisition @ Manufacturing & IT Roles
+role: HR Generalist / Talent Acquisition @ Manufacturing & IT Roles
 home:
-  bio: &profile-bio |-
+  heading: Laskowski Marcin
+  bioLanguage: pl
+  bio: |-
     Od ponad 11 lat w branży HR. Obecnie pracuję jako generalista HR dla firmy produkcyjnej 30 km od Poznania. Wcześniej, przez 8 lat współtworzyłem agencję rekrutacyjną IT, która rekrutowała z sukcesem m.in. Dyrektora IT dla Żabki i Kierowników Projektu dla Volkswagen Group Polska, specjalistów IT dla jednego z HUBów BMW oraz rekrutowała ponad 20-osobowy zespół doświadczonych developerów dla firmy z USA. Pracowałem również dla jednego z liderów branży foodtech w Arabii Saudyjskiej.
 
     Jestem również Inspektorem Ochrony Danych.
@@ -12,6 +14,17 @@ site:
   description: Marcin Laskowski. Od ponad 11 lat w branży HR. Rekrutacja w produkcji i IT oraz ochrona danych osobowych.
   locale: pl_PL
   ogImage: ""
+navigation:
+  home: "Home"
+  archives: "Archive"
+  synapsis: "Synapsis"
+  resume: "Resume"
+archive:
+  title: Blog
+  description: Notes on software engineering, performance, and the tools I use to build things.
+synapsis:
+  title: Synapsis
+  description: "A map of connections across every published note: citations, shared topics and the full archive by date."
 contacts:
   - label: email
     text: marcin@praca.info
@@ -27,12 +40,17 @@ contacts:
     target: _blank
     rel: noopener noreferrer
 resume:
-  name: Marcin Laskowski
-  role: *profile-role
-  bio: *profile-bio
+  labels:
+    title: "Resume"
+    connect: "Connect"
+    download: "Download CV"
+    summary: "Profile Summary"
+    experience: "Experience"
+    skills: "Technical Skills"
+    education: "Education"
+    certifications: "Certifications"
   downloads:
     cv:
-      label: download cv
       text: cv.pdf
       href: /cv.pdf
       filename: john-doe-cv.pdf

@@ -1,12 +1,13 @@
 ---
 import GlobalSearch from './archives/GlobalSearch.astro';
+import { info } from '../lib/info';
 import { stripBase, withBase } from '../lib/paths';
 
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/archives', label: 'Archive' },
-  { href: '/synapsis', label: 'Synapsis' },
-  { href: '/resume', label: 'Resume' },
+  { href: '/', label: info.navigation.home },
+  { href: '/archives', label: info.navigation.archives },
+  { href: '/synapsis', label: info.navigation.synapsis },
+  { href: '/resume', label: info.navigation.resume },
 ];
 const pagePath = stripBase(Astro.url.pathname);
 function isActiveHref(href: string) {

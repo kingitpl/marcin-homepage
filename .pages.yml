@@ -1,0 +1,338 @@
+media:
+- name: images
+  label: Zdjęcia i grafiki
+  input: public/images
+  output: /images
+- name: documents
+  label: Dokumenty PDF
+  input: public/documents
+  output: /documents
+settings:
+  content:
+    merge: true
+content:
+- name: profile
+  label: Strona i CV
+  type: file
+  path: public/0user.yaml
+  operations: false
+  fields:
+  - name: name
+    label: Imię i nazwisko
+    type: string
+    required: true
+  - name: role
+    label: Stanowisko w profilu
+    type: string
+    required: true
+  - name: home
+    label: Strona główna
+    type: object
+    fields:
+    - name: heading
+      label: Nagłówek pod whoami
+      type: string
+      required: true
+    - name: bioLanguage
+      label: Kod języka opisu
+      type: string
+      required: true
+      pattern: ^[a-z]{2,3}(-[A-Z]{2})?$
+    - name: bio
+      label: Opis profilu
+      type: text
+      required: true
+  - name: navigation
+    label: Nawigacja
+    type: object
+    fields:
+    - name: home
+      label: Strona główna
+      type: string
+      required: true
+    - name: archives
+      label: Archiwum
+      type: string
+      required: true
+    - name: synapsis
+      label: Synapsis
+      type: string
+      required: true
+    - name: resume
+      label: CV
+      type: string
+      required: true
+  - name: archive
+    label: Strona archiwum
+    type: object
+    fields:
+    - name: title
+      label: Tytuł
+      type: string
+      required: true
+    - name: description
+      label: Opis
+      type: text
+      required: true
+  - name: synapsis
+    label: Strona Synapsis
+    type: object
+    fields:
+    - name: title
+      label: Tytuł
+      type: string
+      required: true
+    - name: description
+      label: Opis
+      type: text
+      required: true
+  - name: site
+    label: Ustawienia i SEO
+    type: object
+    fields:
+    - name: name
+      label: Nazwa witryny
+      type: string
+      required: true
+    - name: title
+      label: Tytuł strony głównej
+      type: string
+      required: true
+    - name: description
+      label: Opis strony głównej
+      type: text
+      required: true
+    - name: locale
+      label: Język metadanych Open Graph
+      type: string
+    - name: ogImage
+      label: Grafika do udostępniania
+      type: image
+      options:
+        media: images
+  - name: contacts
+    label: Linki kontaktowe
+    type: object
+    fields:
+    - name: label
+      label: Etykieta
+      type: string
+      required: true
+    - name: text
+      label: Tekst odnośnika
+      type: string
+      required: true
+    - name: href
+      label: 'Adres odnośnika (https: lub mailto:)'
+      type: string
+      required: true
+      pattern: ^(https?://|mailto:).+$
+    - name: target
+      label: Otwieranie
+      type: select
+      options:
+        values:
+        - _self
+        - _blank
+    - name: rel
+      label: Atrybut rel
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+  - name: resume
+    label: CV
+    type: object
+    fields:
+    - name: labels
+      label: Nagłówki i etykiety
+      type: object
+      fields:
+      - name: title
+        label: Tytuł podstrony
+        type: string
+        required: true
+      - name: connect
+        label: Kontakt
+        type: string
+        required: true
+      - name: download
+        label: Przycisk pobrania
+        type: string
+        required: true
+      - name: summary
+        label: Podsumowanie
+        type: string
+        required: true
+      - name: experience
+        label: Doświadczenie
+        type: string
+        required: true
+      - name: skills
+        label: Umiejętności
+        type: string
+        required: true
+      - name: education
+        label: Edukacja
+        type: string
+        required: true
+      - name: certifications
+        label: Certyfikaty
+        type: string
+        required: true
+    - name: downloads
+      label: Pliki do pobrania
+      type: object
+      fields:
+      - name: cv
+        label: CV PDF
+        type: object
+        fields:
+        - name: text
+          label: Tekst odnośnika
+          type: string
+          required: true
+        - name: href
+          label: Plik PDF
+          type: file
+          required: true
+          options:
+            media: documents
+            extensions:
+            - pdf
+        - name: filename
+          label: Nazwa pobieranego pliku
+          type: string
+    - name: experience
+      label: Doświadczenie
+      type: object
+      fields:
+      - name: role
+        label: Stanowisko
+        type: string
+        required: true
+      - name: company
+        label: Firma
+        type: string
+      - name: location
+        label: Lokalizacja
+        type: string
+      - name: period
+        label: Okres
+        type: string
+        required: true
+      - name: description
+        label: Punkty opisu
+        type: text
+        required: true
+        list:
+          min: 1
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{role}'
+    - name: skills
+      label: Umiejętności
+      type: object
+      fields:
+      - name: category
+        label: Kategoria
+        type: string
+        required: true
+      - name: items
+        label: Umiejętności
+        type: string
+        required: true
+        list:
+          min: 1
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{category}'
+    - name: education
+      label: Edukacja
+      type: object
+      fields:
+      - name: degree
+        label: Kierunek i stopień
+        type: string
+        required: true
+      - name: institution
+        label: Uczelnia
+        type: string
+        required: true
+      - name: period
+        label: Okres
+        type: string
+        required: true
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{degree}'
+    - name: certifications
+      label: Certyfikaty i uprawnienia
+      type: object
+      fields:
+      - name: title
+        label: Nazwa
+        type: string
+        required: true
+      - name: issuer
+        label: Wydawca
+        type: string
+      - name: year
+        label: Rok
+        type: string
+        required: true
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+- name: posts
+  label: Wpisy
+  type: collection
+  path: src/content/archives
+  filename: '{primary}.md'
+  view:
+    primary: title
+    fields:
+    - title
+    - date
+    - draft
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Tytuł
+    type: string
+    required: true
+  - name: description
+    label: Opis
+    type: text
+    required: true
+  - name: date
+    label: Data
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: tags
+    label: Tagi
+    type: string
+    list: true
+  - name: draft
+    label: Szkic
+    type: boolean
+    default: true
+  - name: ogImage
+    label: Grafika do udostępniania
+    type: image
+    options:
+      media: images
+  - name: body
+    label: Treść
+    type: rich-text
+    options:
+      media: images

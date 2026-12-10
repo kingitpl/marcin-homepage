@@ -9,11 +9,11 @@ import { info as siteInfo } from "../lib/info";
     <section class="container mx-auto px-6 py-16 flex-grow flex flex-col justify-center">
         <div class="max-w-3xl mx-auto w-full">
             <p class="mb-3 font-mono text-xs text-muted-foreground"><span class="text-accent">~ $</span> whoami<span class="blink-caret text-accent ml-0.5">▌</span></p>
-            <h1 class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">Laskowski Marcin</h1>
+            <h1 class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">{siteInfo.home.heading}</h1>
             <p class="mb-4 text-lg md:text-xl text-muted-foreground">{siteInfo.role}</p>
 
-            <div lang="pl" class="mb-10 space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
-                {siteInfo.home.bio.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+            <div lang={siteInfo.home.bioLanguage} class="mb-10 space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
+                {siteInfo.home.bio.trim().split(/\r?\n\s*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
             </div>
 
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
