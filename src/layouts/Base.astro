@@ -84,8 +84,11 @@ const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
       <a href={withBase('/rss.xml')} class="transition-colors hover:text-accent">[rss]</a>
       <a href={withBase('/sitemap.xml')} class="transition-colors hover:text-accent">[sitemap]</a>
     </span>
-    <span>© {new Date().getFullYear()} {siteName}</span>
+    <span>© <span data-copyright-year>{new Date().getFullYear()}</span> Laskowsky.eu</span>
   </div>
 </footer>
+<script is:inline>
+  document.querySelector('[data-copyright-year]').textContent = String(new Date().getFullYear());
+</script>
 </body>
 </html>

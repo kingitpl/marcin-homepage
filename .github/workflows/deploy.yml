@@ -30,7 +30,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm test:relations
-      - run: pnpm test:spotify
       - name: Build
         run: pnpm build
         env:

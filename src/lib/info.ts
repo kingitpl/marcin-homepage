@@ -61,12 +61,6 @@ export interface SiteMeta {
 
 export interface HomeContent {
     bio: string;
-    note?: string;
-}
-
-export interface SpotifyConfig {
-    enabled?: boolean;
-    endpoint?: string;
 }
 
 export interface SiteInfo {
@@ -76,7 +70,6 @@ export interface SiteInfo {
     contacts: ContactLink[];
     resume: ResumeData;
     home: HomeContent;
-    spotify?: SpotifyConfig;
 }
 
 export const info: SiteInfo = rawSiteInfo as SiteInfo;

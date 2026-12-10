@@ -81,9 +81,9 @@ import { withBase } from "../../lib/paths";
                 <h2 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                     Profile Summary
                 </h2>
-                <p class="text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
-                    {resume.bio}
-                </p>
+                <div lang="pl" class="space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
+                    {resume.bio.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+                </div>
             </div>
 
             {resume.experience && resume.experience.length > 0 && (

@@ -1,41 +1,35 @@
 name: Marcin Laskowski
-role: Software Engineer
+role: &profile-role HR Generalist / Talent Acquisition @ Manufacturing & IT Roles
 home:
-  bio: Generalist software engineer focused on building reliable, maintainable systems — equally comfortable across the frontend, backend, and infrastructure layers.
-  note: Thanks for visiting! This is a demo site with placeholder content.
-spotify:
-  enabled: true
-  endpoint: https://spotify-np.wqqz.dev/
+  bio: &profile-bio |-
+    Od ponad 11 lat w branży HR. Obecnie pracuję jako generalista HR dla firmy produkcyjnej 30 km od Poznania. Wcześniej, przez 8 lat współtworzyłem agencję rekrutacyjną IT, która rekrutowała z sukcesem m.in. Dyrektora IT dla Żabki i Kierowników Projektu dla Volkswagen Group Polska, specjalistów IT dla jednego z HUBów BMW oraz rekrutowała ponad 20-osobowy zespół doświadczonych developerów dla firmy z USA. Pracowałem również dla jednego z liderów branży foodtech w Arabii Saudyjskiej.
+
+    Jestem również Inspektorem Ochrony Danych.
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
-  title: Marcin Laskowski - Software Engineer
-  description: Software engineer specializing in web applications, APIs, and cloud infrastructure
-  locale: en_US
+  title: Marcin Laskowski - HR Generalist / Talent Acquisition @ Manufacturing & IT Roles
+  description: Marcin Laskowski. Od ponad 11 lat w branży HR. Rekrutacja w produkcji i IT oraz ochrona danych osobowych.
+  locale: pl_PL
   ogImage: ""
 contacts:
   - label: email
     text: marcin@praca.info
     href: "mailto:marcin@praca.info"
-  - label: github
-    text: "@johndoe"
-    href: https://github.com/johndoe
+  - label: linkedin
+    text: /in/marcinlaskowski/
+    href: https://www.linkedin.com/in/marcinlaskowski/
     target: _blank
     rel: noopener noreferrer
-  - label: twitter
-    text: "@johndoe"
-    href: https://x.com/johndoe
-    target: _blank
-    rel: noopener noreferrer
-  - label: discord
-    text: "@johndoe"
-    href: https://discord.com/users/000000000000000000
+  - label: cal.com
+    text: marcinlaskowski
+    href: https://cal.com/marcinlaskowski
     target: _blank
     rel: noopener noreferrer
 resume:
   name: Marcin Laskowski
-  role: Software Engineer
-  bio: Software engineer with a broad background across web applications, APIs, databases, and cloud infrastructure. Focused on clean architecture, automation, and shipping reliable software.
+  role: *profile-role
+  bio: *profile-bio
   downloads:
     cv:
       label: download cv
