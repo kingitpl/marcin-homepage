@@ -15,7 +15,6 @@ assert.equal(slugifyTag('react_native'), slugifyTag('React Native'));
 const published = ['post-a', 'post-b'];
 const body = [
   'See [post b](/archives/post-b) and [again](/archives/post-b/#section).',
-  'Localized links: [Polish](/notatki/post-b) and [English](/en/notes/post-b).',
   'Unknown: [draft](/archives/post-c).',
   '```md',
   '[example](/archives/post-b)',
@@ -23,6 +22,10 @@ const body = [
 ].join('\n');
 const cited = extractCitations(body, published);
 assert.deepEqual(cited, ['post-b'], 'fenced code must not create citations');
+
+for (const path of ['/notatki/post-b', '/en/notes/post-b']) {
+  assert.deepEqual(extractCitations(`[reference](${path})`, published), ['post-b']);
+}
 
 const inline = extractCitations('Example: `[fake](/archives/post-a)`.', published);
 assert.deepEqual(inline, [], 'inline code must not create citations');
