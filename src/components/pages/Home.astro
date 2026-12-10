@@ -78,16 +78,30 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
         }
         if (!textNodes.length) return;
 
+        const segmenter = typeof Intl.Segmenter === 'function'
+            ? new Intl.Segmenter(document.documentElement.lang, { granularity: 'grapheme' })
+            : null;
+
         const parts = textNodes.map((original) => {
             const wrapper = document.createElement('span');
             const tail = document.createElement('span');
             const shown = document.createTextNode('');
             const text = original.data;
+            const graphemes = segmenter
+                ? Array.from(segmenter.segment(text), ({ segment }) => segment)
+                : Array.from(text);
+            // Invisible indentation and spaces do not consume typing time.
+            let end = 0;
+            const stops = [];
+            for (const grapheme of graphemes) {
+                end += grapheme.length;
+                if (grapheme.trim()) stops.push(end);
+            }
             tail.setAttribute('data-terminal-tail', '');
             tail.textContent = text;
             wrapper.append(shown, tail);
             original.replaceWith(wrapper);
-            return { original, wrapper, shown, tail, text };
+            return { original, wrapper, shown, tail, text, stops };
         });
 
         const caret = document.createElement('span');
@@ -98,9 +112,10 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
         let offset = 0;
         let frame;
         let start;
-        const length = parts.reduce((total, part) => total + part.text.length, 0);
+        let revealed = 0;
+        const length = parts.reduce((total, part) => total + part.stops.length, 0);
         const promptDelay = 240;
-        const duration = 6000 - promptDelay;
+        const duration = 9000 - promptDelay;
         const events = new AbortController();
         const signal = events.signal;
         root.setAttribute('data-terminal-typing', '');
@@ -126,17 +141,18 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
                 return;
             }
 
-            while (count >= offset + parts[index].text.length) {
+            while (count > offset + parts[index].stops.length) {
                 const part = parts[index];
                 part.shown.data = part.text;
                 part.tail.textContent = '';
-                offset += part.text.length;
+                offset += part.stops.length;
                 index += 1;
             }
 
-            if (count > 0) {
+            if (count > revealed) {
                 const part = parts[index];
-                const position = count - offset;
+                const position = part.stops[count - offset - 1];
+                revealed = count;
                 part.shown.data = part.text.slice(0, position);
                 part.tail.textContent = part.text.slice(position);
                 if (caret.parentNode !== part.wrapper) part.tail.before(caret);
