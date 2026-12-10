@@ -99,7 +99,8 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
         let frame;
         let start;
         const length = parts.reduce((total, part) => total + part.text.length, 0);
-        const duration = Math.min(3900, Math.max(1300, length * 7));
+        const promptDelay = 240;
+        const duration = 6000 - promptDelay;
         const events = new AbortController();
         const signal = events.signal;
         root.setAttribute('data-terminal-typing', '');
@@ -118,7 +119,7 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
 
         function type(now) {
             start ??= now;
-            const elapsed = Math.max(0, now - start - 240);
+            const elapsed = Math.max(0, now - start - promptDelay);
             const count = Math.floor(Math.min(1, elapsed / duration) * length);
             if (count >= length) {
                 finish();
