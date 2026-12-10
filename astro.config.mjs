@@ -93,6 +93,7 @@ export default defineConfig({
         : 'https://kingitpl.github.io',
     base,
     redirects: {
+        '/resume': '/cv',
         '/archives': '/notatki',
         '/archives/[slug]': '/notatki/[slug]',
         '/en/archives': '/en/notes',

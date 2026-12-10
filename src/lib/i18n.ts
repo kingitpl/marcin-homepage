@@ -5,6 +5,7 @@ export type Locale = typeof locales[number];
 
 // The Polish route is the shared identifier for both language versions.
 export const notesPath = '/notatki';
+export const cvPath = '/cv';
 
 export function getLocale(pathname: string): Locale {
     const firstSegment = stripBase(pathname).split('/')[1];
@@ -16,12 +17,17 @@ export function withoutLocale(pathname: string): string {
     const locale = getLocale(pathname);
     if (locale === 'pl') return path;
     const translatedPath = path.slice(locale.length + 1) || '/';
-    return translatedPath.replace(/^\/notes(?=\/|$)/, notesPath);
+    return translatedPath
+        .replace(/^\/notes(?=\/|$)/, notesPath)
+        .replace(/^\/resume(?=\/|$)/, cvPath);
 }
 
 export function localPath(locale: Locale, path: string): string {
     if (locale === 'pl') return path;
-    return `/${locale}${path.replace(/^\/notatki(?=\/|[?#]|$)/, '/notes')}`;
+    const translatedPath = path
+        .replace(/^\/notatki(?=\/|[?#]|$)/, '/notes')
+        .replace(/^\/cv(?=\/|[?#]|$)/, '/resume');
+    return `/${locale}${translatedPath}`;
 }
 
 export function localHref(locale: Locale, path: string): string {
