@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { Download, KeyRound, Shield, Briefcase, GraduationCap, Award } from '@lucide/astro';
+import { Download, Shield, Briefcase, GraduationCap, Award } from '@lucide/astro';
 import { resume, contacts } from "../../lib/info";
 import { withBase } from "../../lib/paths";
 ---
@@ -27,13 +27,6 @@ import { withBase } from "../../lib/paths";
                                 class="text-muted-foreground underline underline-offset-2 decoration-accent/50 hover:text-accent hover:decoration-accent transition-colors font-medium"
                             >{resume.downloads.cv.text}</a>]
                         </div>
-                        <div>
-                            [pgp: <a
-                                href={withBase(resume.downloads.pgp.href)}
-                                download={resume.downloads.pgp.filename ?? "publickey.asc"}
-                                class="text-muted-foreground underline underline-offset-2 decoration-accent/50 hover:text-accent hover:decoration-accent transition-colors font-medium"
-                            >{resume.downloads.pgp.text}</a>]
-                        </div>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
                         <a
@@ -45,23 +38,8 @@ import { withBase } from "../../lib/paths";
                             <Download size={14} /> Download CV
                             <span aria-hidden="true" class="opacity-40">]</span>
                         </a>
-                        <a
-                            href={withBase(resume.downloads.pgp.href)}
-                            download={resume.downloads.pgp.filename ?? "publickey.asc"}
-                            class="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-card text-foreground hover:border-accent/50 hover:text-accent transition-colors"
-                        >
-                            <span aria-hidden="true" class="text-accent">&gt; [</span>
-                            <KeyRound size={14} /> PGP Key
-                            <span aria-hidden="true" class="opacity-40">]</span>
-                        </a>
                     </div>
                 </div>
-
-                {resume.pgpFingerprint && (
-                    <div class="mt-4 overflow-x-auto whitespace-nowrap text-xs sm:text-sm">
-                        [fingerprint: <span class="text-foreground/80">{resume.pgpFingerprint}</span>]
-                    </div>
-                )}
 
                 <div class="mt-4 pt-4 border-t border-border/60 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                     {contacts.map((contact) => (

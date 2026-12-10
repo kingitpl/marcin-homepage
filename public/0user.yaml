@@ -36,12 +36,6 @@ resume:
       text: cv.pdf
       href: /cv.pdf
       filename: john-doe-cv.pdf
-    pgp:
-      label: download pgp
-      text: publickey.asc
-      href: /pgp/publickey.asc
-      filename: publickey.asc
-  pgpFingerprint: AAAA AAAA AAAA AAAA AAAA AAAA AAAA
   experience:
     - role: "HR Generalist / Talent Acquisition"
       company: "AJU POLAND sp. z o.o."
