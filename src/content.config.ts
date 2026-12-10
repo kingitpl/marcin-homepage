@@ -13,7 +13,8 @@ const archives = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().optional().default(false),
-    ogImage: z.string().optional()
+    ogImage: z.string().optional(),
+    language: z.enum(['pl', 'en']).default('en')
   })
 });
 

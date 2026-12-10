@@ -1,18 +1,19 @@
 ---
-// Global search is plain HTML plus a small script, so pages without React do not pay for it.
+import { getLocale, messages } from '../../lib/i18n';
+const copy = messages[getLocale(Astro.url.pathname)];
 ---
 <button
   type="button"
   data-search-open
-  aria-label="Search articles"
+  aria-label={copy.searchArticles}
   class="shrink-0 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
->[ search ]</button>
+>[ {copy.search} ]</button>
 
 <div
   data-search-overlay
   role="dialog"
   aria-modal="true"
-  aria-label="Search articles"
+  aria-label={copy.searchArticles}
   style="display:none"
   class="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-black/40 px-4 pb-10 pt-[14vh] backdrop-blur-sm dark:bg-black/60"
 >
@@ -37,8 +38,8 @@
       <input
         data-search-input
         type="text"
-        placeholder="Search articles..."
-        aria-label="Search articles"
+        placeholder={copy.searchArticles}
+        aria-label={copy.searchArticles}
         class="w-full bg-transparent py-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
       />
       <kbd class="inline-flex items-center rounded-none border border-border/80 bg-card/60 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">esc</kbd>
@@ -50,15 +51,15 @@
       <span class="inline-flex items-center gap-1.5">
         <kbd class="inline-flex items-center rounded-none border border-border/80 bg-card/60 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">↑</kbd>
         <kbd class="inline-flex items-center rounded-none border border-border/80 bg-card/60 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">↓</kbd>
-        Navigate
+        {copy.navigate}
       </span>
       <span class="inline-flex items-center gap-1.5">
         <kbd class="inline-flex items-center rounded-none border border-border/80 bg-card/60 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">↵</kbd>
-        Open
+        {copy.open}
       </span>
       <span class="ml-auto inline-flex items-center gap-1.5">
         <kbd class="inline-flex items-center rounded-none border border-border/80 bg-card/60 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">esc</kbd>
-        Close
+        {copy.close}
       </span>
     </footer>
   </div>
@@ -67,6 +68,7 @@
 <script>
   import { searchPosts, type Post } from '../../lib/search'
   import { formatDisplayDate } from '../../lib/format'
+  import { getLocale, localHref, messages } from '../../lib/i18n'
   import { withBase } from '../../lib/paths'
 
   const openButton = document.querySelector<HTMLButtonElement>('[data-search-open]')
@@ -76,6 +78,8 @@
   const resultsEl = document.querySelector<HTMLDivElement>('[data-search-results]')
 
   if (openButton && overlay && panel && input && resultsEl) {
+    const locale = getLocale(window.location.pathname)
+    const copy = messages[locale]
     const inputEl = input
     const resultsElNode = resultsEl
     let posts: Post[] | null = null
@@ -130,7 +134,7 @@
 
     const buildRow = (post: Post, index: number) => {
       const row = document.createElement('a')
-      row.href = withBase(`/archives/${post.slug}`)
+      row.href = localHref(locale, `/archives/${post.slug}`)
       row.dataset.result = 'true'
       row.dataset.index = String(index)
 
@@ -154,7 +158,7 @@
       const time = document.createElement('time')
       time.className = 'shrink-0 whitespace-nowrap pt-0.5 text-xs text-muted-foreground/70'
       time.dateTime = post.date
-      time.textContent = formatDisplayDate(post.date)
+      time.textContent = formatDisplayDate(post.date, locale)
 
       top.append(left, time)
       row.append(top)
@@ -171,7 +175,7 @@
         if (typeof post.readMinutes === 'number') {
           const read = document.createElement('span')
           read.className = 'text-[11px] text-muted-foreground/60'
-          read.textContent = `${post.readMinutes} min read`
+          read.textContent = `${post.readMinutes} ${copy.read}`
           meta.append(read)
         }
         row.append(meta)
@@ -188,18 +192,18 @@
     function render() {
       resultsElNode.replaceChildren()
       if (failed) {
-        resultsElNode.append(message('Search is unavailable.'))
+        resultsElNode.append(message(copy.unavailable))
         return
       }
       if (!posts) {
-        resultsElNode.append(message('Loading…'))
+        resultsElNode.append(message(copy.loading))
         return
       }
 
       results = searchPosts(posts, inputEl.value)
       if (results.length === 0) {
         const query = inputEl.value.trim()
-        resultsElNode.append(message(query ? `No matching articles found for "${query}".` : 'No matching articles found.'))
+        resultsElNode.append(message(copy.noResults))
         return
       }
 
@@ -222,7 +226,7 @@
       if (posts) {
         render()
       } else {
-        resultsEl.replaceChildren(message('Loading…'))
+        resultsEl.replaceChildren(message(copy.loading))
         void loadIndex()
       }
       requestAnimationFrame(() => input.focus())
@@ -293,7 +297,7 @@
         const post = results[active]
         if (post) {
           event.preventDefault()
-          window.location.assign(withBase(`/archives/${post.slug}`))
+          window.location.assign(localHref(locale, `/archives/${post.slug}`))
         }
       }
     })

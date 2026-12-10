@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+import { ChevronRight } from "@lucide/astro";
+import PostRow from "../archives/PostRow.astro";
+import type { Post } from "../../lib/search";
+import { getLocale, localHref, messages } from '../../lib/i18n';
+import { getInfo } from '../../lib/info';
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
+const copy = messages[locale];
+const { navigation } = getInfo(locale);
+---
+
+<Base title={`#${tag} – ${copy.tags}`} description={`${copy.tagged} „${tag}”.`}>
+  <section class="container mx-auto px-6 pt-16 pb-20">
+    <div class="max-w-3xl mx-auto">
+      <nav aria-label={copy.breadcrumb} class="mb-6">
+        <ol class="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+          <li class="flex items-center gap-1.5">
+            <a href={localHref(locale, '/')} class="transition-colors hover:text-foreground">{navigation.home}</a>
+          </li>
+          <li class="flex items-center gap-1.5">
+            <ChevronRight size={12} class="opacity-60" />
+            <a href={localHref(locale, '/archives')} class="transition-colors hover:text-foreground">{navigation.archives}</a>
+          </li>
+          <li class="flex items-center gap-1.5">
+            <ChevronRight size={12} class="opacity-60" />
+            <span aria-current="page" class="font-medium text-foreground">{tag}</span>
+          </li>
+        </ol>
+      </nav>
+
+      <header class="mb-10">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
+          <span class="text-accent">#</span>{tag}
+        </h1>
+        <p class="mt-3 text-base text-muted-foreground">
+          {copy.results}: {posts.length}
+        </p>
+      </header>
+
+      <ul class="mt-8 divide-y divide-border/30 border-t border-border/30">
+        {posts.map((post) => (
+          <PostRow post={post} locale={locale} />
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

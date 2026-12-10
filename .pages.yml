@@ -7,6 +7,13 @@ media:
   label: Dokumenty PDF
   input: public/documents
   output: /documents
+i18n:
+  default: pl
+  locales:
+  - code: pl
+    label: Polski
+  - code: en
+    label: English
 settings:
   content:
     merge: true
@@ -16,6 +23,12 @@ content:
   type: file
   path: public/0user.yaml
   operations: false
+  i18n:
+    scheme: files
+    path:
+      type: filename
+      position: suffix
+      default: omit
   fields:
   - name: name
     label: Imię i nazwisko
@@ -54,10 +67,6 @@ content:
       label: Archiwum
       type: string
       required: true
-    - name: synapsis
-      label: Synapsis
-      type: string
-      required: true
     - name: resume
       label: CV
       type: string
@@ -74,42 +83,6 @@ content:
       label: Opis
       type: text
       required: true
-  - name: synapsis
-    label: Strona Synapsis
-    type: object
-    fields:
-    - name: title
-      label: Tytuł
-      type: string
-      required: true
-    - name: description
-      label: Opis
-      type: text
-      required: true
-  - name: site
-    label: Ustawienia i SEO
-    type: object
-    fields:
-    - name: name
-      label: Nazwa witryny
-      type: string
-      required: true
-    - name: title
-      label: Tytuł strony głównej
-      type: string
-      required: true
-    - name: description
-      label: Opis strony głównej
-      type: text
-      required: true
-    - name: locale
-      label: Język metadanych Open Graph
-      type: string
-    - name: ogImage
-      label: Grafika do udostępniania
-      type: image
-      options:
-        media: images
   - name: contacts
     label: Linki kontaktowe
     type: object
@@ -331,6 +304,15 @@ content:
     type: image
     options:
       media: images
+  - name: language
+    label: Język wpisu
+    type: select
+    options:
+      values:
+      - value: pl
+        label: Polski
+      - value: en
+        label: English
   - name: body
     label: Treść
     type: rich-text

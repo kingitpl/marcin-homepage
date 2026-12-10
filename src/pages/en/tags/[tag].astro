@@ -1,0 +1,6 @@
+---
+import Page from '../../../components/pages/Tag.astro';
+import { getTagPaths } from '../../../lib/archive_routes';
+export const getStaticPaths = getTagPaths;
+---
+<Page {...Astro.props} />

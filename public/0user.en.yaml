@@ -1,0 +1,149 @@
+name: Marcin Laskowski
+role: HR Generalist / Talent Acquisition @ Manufacturing & IT Roles
+home:
+  heading: Laskowski Marcin
+  bioLanguage: en
+  bio: |-
+    I have worked in HR for more than 11 years. I currently work as an HR generalist for a manufacturing company 30 km from Poznań. Before that, I spent eight years co-building an IT recruitment agency. We placed an IT Director at Żabka and Project Managers at Volkswagen Group Polska, recruited IT specialists for a BMW hub, and built a team of more than 20 experienced developers for a US company. I also worked for one of Saudi Arabia’s leading foodtech companies.
+
+    I am also a Data Protection Officer.
+site:
+  name: Marcin Laskowski
+  url: https://kingitpl.github.io/marcin-homepage/
+  title: Marcin Laskowski - HR Generalist / Talent Acquisition @ Manufacturing & IT Roles
+  description: Marcin Laskowski. Over 11 years in HR. Recruitment in manufacturing and IT, and data protection.
+  locale: en_US
+  ogImage: ''
+navigation:
+  home: Home
+  archives: Archive
+  resume: Resume
+archive:
+  title: Blog
+  description: Notes on software engineering, performance, and the tools I use to build things.
+contacts:
+- label: email
+  text: marcin@praca.info
+  href: mailto:marcin@praca.info
+- label: linkedin
+  text: /in/marcinlaskowski/
+  href: https://www.linkedin.com/in/marcinlaskowski/
+  target: _blank
+  rel: noopener noreferrer
+- label: cal.com
+  text: marcinlaskowski
+  href: https://cal.com/marcinlaskowski
+  target: _blank
+  rel: noopener noreferrer
+resume:
+  labels:
+    title: Resume
+    connect: Connect
+    download: Download CV
+    summary: Profile Summary
+    experience: Experience
+    skills: Technical Skills
+    education: Education
+    certifications: Certifications
+  downloads:
+    cv:
+      text: cv.pdf
+      href: /cv.pdf
+      filename: marcin-laskowski-cv.pdf
+  experience:
+  - role: HR Generalist / Talent Acquisition
+    company: AJU POLAND sp. z o.o.
+    location: Bytyń
+    period: 08.2025 – Present
+    description:
+    - Hired more than 24 people in the first two months and another 25 in the following three months, including
+      machine operators, accountants, production planners, sales staff, maintenance specialists, an IT specialist,
+      and a Korean translator.
+    - Developed and implemented HR standards, prepared annual performance reviews and salary scales, conducted exit
+      interviews, and contributed to internal regulations.
+    - Worked closely with the company’s Korean management.
+    - Standardized onboarding and improved communication between HR and other departments as the company grew from
+      about 65 employees to more than 110.
+  - role: HR Specialist / People Lead / HR Operations
+    company: KINGIT sp. z o.o.
+    location: Poznań
+    period: 03.2017 – 07.2025
+    description:
+    - Advised companies of different sizes, including Volkswagen Group Polska, Żabka Polska, LKQ Polska, and N-iX,
+      and managed client relationships and recruitment processes.
+    - Collaborated with hiring managers, project managers, business development managers, and HR teams.
+    - Led a team of nine employees and oversaw their performance and development.
+    - Designed onboarding programs and training for IT recruiters.
+    - Developed employee benefits and employer branding initiatives and focused on candidate experience.
+    - Organized participation in industry conferences and trade fairs.
+    - Analyzed HR data, forecasted trends, prepared reports, and implemented changes based on the findings.
+    - Developed and implemented internal policies and regulations.
+    - Oversaw payroll documentation and personnel files and processed employee and company documents.
+    - Negotiated client contracts and ensured compliance with personal data protection requirements.
+    - Implemented ATS and CRM systems and trained employees to use them.
+    - Worked with accounting, legal, and employee benefits providers.
+    - Served for one year as a part-time Product Owner for praca.info, working with two senior React developers
+      and one PHP developer.
+  - role: Recruitment Specialist (360 Recruiter)
+    company: Lobo HR
+    location: Poznań
+    period: 11.2016 – 03.2017
+    description:
+    - Acquired clients and managed IT recruitment projects.
+    - Identified candidates through direct search and headhunting and conducted interviews across a range of roles.
+    - Delivered end-to-end temporary staffing projects.
+  - role: Junior Recruitment Specialist
+    company: Lobo HR
+    location: Poznań
+    period: 06.2015 – 10.2016
+    description:
+    - Recruited for production, security, machine operation, and driving roles.
+    - Assisted with temporary staffing projects.
+  skills:
+  - category: Languages
+    items:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Go
+    - SQL
+    - Bash
+  - category: Frameworks & Libraries
+    items:
+    - React
+    - Node.js
+    - Express
+    - Astro
+    - Prisma
+    - Tailwind CSS
+  - category: Infrastructure
+    items:
+    - Docker
+    - Kubernetes
+    - AWS
+    - GCP
+    - Terraform
+    - CI/CD
+  - category: Practices
+    items:
+    - Testing
+    - Code Review
+    - Agile
+    - Observability
+    - Security Awareness
+  education:
+  - degree: Bachelor’s degree in Mediaworking / Digital Marketing
+    institution: Collegium Da Vinci
+    period: 2017 – 2020
+  - degree: Bachelor’s degree in Career Counseling and Human Resources
+    institution: Adam Mickiewicz University in Poznań
+    period: 2013 – 2016
+  certifications:
+  - title: Data Protection Officer (DPO)
+    issuer: DEKRA
+    year: '2021'
+  - title: Agile PM Foundation 2014
+    issuer: APMG International
+    year: '2018'
+  - title: Driving licence, category B
+    year: '2010'

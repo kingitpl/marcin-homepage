@@ -1,0 +1,6 @@
+---
+import Page from '../../../components/pages/Article.astro';
+import { getArticlePaths } from '../../../lib/archive_routes';
+export const getStaticPaths = getArticlePaths;
+---
+<Page {...Astro.props} />

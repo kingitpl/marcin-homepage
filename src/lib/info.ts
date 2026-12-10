@@ -1,4 +1,6 @@
 import rawSiteInfo from "../../public/0user.yaml";
+import rawEnglishInfo from "../../public/0user.en.yaml";
+import type { Locale } from "./i18n";
 
 export interface ContactLink {
     label: string;
@@ -87,14 +89,16 @@ export interface SiteInfo {
     contacts: ContactLink[];
     resume: ResumeData;
     home: HomeContent;
-    navigation: Record<'home' | 'archives' | 'synapsis' | 'resume', string>;
+    navigation: Record<'home' | 'archives' | 'resume', string>;
     archive: PageCopy;
-    synapsis: PageCopy;
 }
 
 export const info: SiteInfo = rawSiteInfo as SiteInfo;
 
-export const contacts = info.contacts;
-export const resume = info.resume;
+const siteInfo = { pl: info, en: rawEnglishInfo as SiteInfo };
+
+export function getInfo(locale: Locale): SiteInfo {
+    return siteInfo[locale];
+}
 
 export default info;

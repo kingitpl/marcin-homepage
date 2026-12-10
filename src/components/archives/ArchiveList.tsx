@@ -3,10 +3,11 @@ import SearchBar from './SearchBar'
 import { getAllTags, slugifyTag } from '../../lib/tags'
 import { searchPosts, type Post } from '../../lib/search'
 import { formatDisplayDate } from '../../lib/format'
-import { withBase } from '../../lib/paths'
+import { localHref, messages, type Locale } from '../../lib/i18n'
 
 export type ArchiveListProps = {
   posts?: Post[]
+  locale: Locale
 }
 
 function useUrlQuery() {
@@ -45,19 +46,19 @@ function useUrlQuery() {
   return [query, setQuery] as const
 }
 
-function PostItem({ post }: { post: Post }) {
+function PostItem({ post, locale }: { post: Post; locale: Locale }) {
   return (
     <li className="group py-3">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <time className="font-mono text-xs tabular-nums text-muted-foreground/60">
-          {formatDisplayDate(post.date)}
+          {formatDisplayDate(post.date, locale)}
         </time>
         <h3 className="text-base font-medium text-foreground transition-colors group-hover:text-accent">
-          <a href={withBase(`/archives/${post.slug}`)}>{post.title}</a>
+          <a href={localHref(locale, `/archives/${post.slug}`)}>{post.title}</a>
         </h3>
         {typeof post.readMinutes === 'number' && (
           <span className="font-mono text-[0.6875rem] text-muted-foreground/60">
-            {post.readMinutes} min read
+            {post.readMinutes} {messages[locale].read}
           </span>
         )}
         {post.tags && post.tags.length > 0 && (
@@ -65,7 +66,7 @@ function PostItem({ post }: { post: Post }) {
             {post.tags.map((tag) => (
               <a
                 key={tag}
-                href={withBase(`/tags/${slugifyTag(tag)}`)}
+                href={localHref(locale, `/tags/${slugifyTag(tag)}`)}
                 className="font-mono text-[0.6875rem] text-muted-foreground/60 transition-colors hover:text-accent"
               >
                 #{tag}
@@ -81,7 +82,7 @@ function PostItem({ post }: { post: Post }) {
   )
 }
 
-export default function ArchiveList({ posts = [] }: ArchiveListProps) {
+export default function ArchiveList({ posts = [], locale }: ArchiveListProps) {
   const [query, setQuery] = useUrlQuery()
 
   const allTags = useMemo(() => getAllTags(posts), [posts])
@@ -97,7 +98,7 @@ export default function ArchiveList({ posts = [] }: ArchiveListProps) {
           <SearchBar 
             value={query || ''} 
             onChange={setQuery} 
-            placeholder="Search articles..." 
+            placeholder={messages[locale].searchArticles} 
           />
         </div>
         {allTags.length > 0 && (
@@ -105,7 +106,7 @@ export default function ArchiveList({ posts = [] }: ArchiveListProps) {
             {allTags.map((tag) => (
               <a
                 key={tag.slug}
-                href={withBase(`/tags/${tag.slug}`)}
+                href={localHref(locale, `/tags/${tag.slug}`)}
                 className="group inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-card/60 px-3 py-1 text-xs text-muted-foreground transition-all hover:border-accent/40 hover:text-accent hover:bg-card"
               >
                 <span className="text-accent/70 font-mono">#</span>
@@ -119,12 +120,12 @@ export default function ArchiveList({ posts = [] }: ArchiveListProps) {
 
       {filteredPosts.length === 0 ? (
         <div className="text-center text-muted-foreground py-12" aria-live="polite" role="status">
-          No matching articles found.
+          {messages[locale].noResults}
         </div>
       ) : (
         <ul className="divide-y divide-border/30 border-t border-border/30">
           {filteredPosts.map((post) => (
-            <PostItem key={post.slug} post={post} />
+            <PostItem key={post.slug} post={post} locale={locale} />
           ))}
         </ul>
       )}

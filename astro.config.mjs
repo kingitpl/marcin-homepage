@@ -88,7 +88,9 @@ const processor = unified({
 })
 
 export default defineConfig({
-    site: 'https://kingitpl.github.io',
+    site: process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : 'https://kingitpl.github.io',
     base,
     integrations: [react()],
     vite: {

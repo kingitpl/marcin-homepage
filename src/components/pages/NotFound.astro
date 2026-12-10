@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getLocale, localHref, messages } from "../../lib/i18n";
+
+const locale = getLocale(Astro.url.pathname);
+const copy = messages[locale];
+---
+<Base title={copy.notFound} description={copy.missingPage}>
+  <section class="container mx-auto px-6 min-h-[100vh] flex items-center justify-center">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="text-5xl font-bold mb-4">404</h1>
+      <p class="mb-8 font-mono text-sm text-muted-foreground">
+        <span class="text-accent">~ $</span> cat requested-page<br/>
+        <span class="text-destructive">{copy.missingPage}</span>
+      </p>
+      <a href={localHref(locale, '/')} class="inline-flex items-center gap-2 rounded-md border border-border bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-3 text-sm font-medium transition-colors"><span aria-hidden="true" class="opacity-70">&gt;</span> <span aria-hidden="true" class="opacity-40">[</span> {copy.backHome} <span aria-hidden="true" class="opacity-40">]</span></a>
+    </div>
+  </section>
+</Base>
