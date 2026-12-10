@@ -10,16 +10,16 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
       description={siteInfo.site.description}>
 
     <section class="container mx-auto px-6 py-16 flex-grow flex flex-col justify-center">
-        <div class="max-w-3xl mx-auto w-full">
-            <p class="mb-3 font-mono text-xs text-muted-foreground"><span class="text-accent">~ $</span> whoami<span class="blink-caret text-accent ml-0.5">▌</span></p>
-            <h1 class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">{siteInfo.home.heading}</h1>
-            <p class="mb-4 text-lg md:text-xl text-muted-foreground">{siteInfo.role}</p>
+        <div class="max-w-3xl mx-auto w-full" data-terminal-home>
+            <p class="mb-3 font-mono text-xs text-muted-foreground"><span class="text-accent">~ $</span> whoami<span aria-hidden="true" class="blink-caret text-accent ml-0.5" data-terminal-prompt-caret>▌</span></p>
+            <h1 data-terminal-text class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">{siteInfo.home.heading}</h1>
+            <p data-terminal-text class="mb-4 text-lg md:text-xl text-muted-foreground">{siteInfo.role}</p>
 
-            <div lang={siteInfo.home.bioLanguage} class="mb-10 space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
+            <div data-terminal-text lang={siteInfo.home.bioLanguage} class="mb-10 space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
                 {siteInfo.home.bio.trim().split(/\r?\n\s*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
             </div>
 
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <div data-terminal-text class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                 {siteInfo.contacts.map((contact) => (
                         <div>
                             [{contact.label}: <a
@@ -35,3 +35,118 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
     </section>
 
 </Base>
+
+<style>
+    :global([data-terminal-tail]) {
+        opacity: 0;
+    }
+
+    :global([data-terminal-home][data-terminal-typing] a) {
+        text-decoration-color: transparent;
+    }
+
+    :global([data-terminal-caret]) {
+        position: relative;
+    }
+
+    :global([data-terminal-caret])::after {
+        position: absolute;
+        bottom: 0.08em;
+        left: 0.13rem;
+        width: 0.42rem;
+        height: 0.85rem;
+        content: "";
+        background: var(--accent);
+        pointer-events: none;
+    }
+</style>
+
+<script is:inline>
+    (() => {
+        const root = document.querySelector('[data-terminal-home]');
+        const promptCaret = root?.querySelector('[data-terminal-prompt-caret]');
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!root || !promptCaret || motion.matches) return;
+
+        const textNodes = [];
+        for (const block of root.querySelectorAll('[data-terminal-text]')) {
+            const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (node.data.trim()) textNodes.push(node);
+            }
+        }
+        if (!textNodes.length) return;
+
+        const parts = textNodes.map((original) => {
+            const wrapper = document.createElement('span');
+            const tail = document.createElement('span');
+            const shown = document.createTextNode('');
+            const text = original.data;
+            tail.setAttribute('data-terminal-tail', '');
+            tail.textContent = text;
+            wrapper.append(shown, tail);
+            original.replaceWith(wrapper);
+            return { original, wrapper, shown, tail, text };
+        });
+
+        const caret = document.createElement('span');
+        caret.setAttribute('data-terminal-caret', '');
+        caret.setAttribute('aria-hidden', 'true');
+
+        let index = 0;
+        let offset = 0;
+        let frame;
+        let start;
+        const length = parts.reduce((total, part) => total + part.text.length, 0);
+        const duration = Math.min(3900, Math.max(1300, length * 7));
+        const events = new AbortController();
+        const signal = events.signal;
+        root.setAttribute('data-terminal-typing', '');
+
+        function finish() {
+            cancelAnimationFrame(frame);
+            events.abort();
+            root.removeAttribute('data-terminal-typing');
+            for (const part of parts) {
+                part.wrapper.replaceWith(part.original);
+            }
+            promptCaret.hidden = true;
+            caret.classList.add('blink-caret');
+            parts.at(-1).original.after(caret);
+        }
+
+        function type(now) {
+            start ??= now;
+            const elapsed = Math.max(0, now - start - 240);
+            const count = Math.floor(Math.min(1, elapsed / duration) * length);
+            if (count >= length) {
+                finish();
+                return;
+            }
+
+            while (count >= offset + parts[index].text.length) {
+                const part = parts[index];
+                part.shown.data = part.text;
+                part.tail.textContent = '';
+                offset += part.text.length;
+                index += 1;
+            }
+
+            if (count > 0) {
+                const part = parts[index];
+                const position = count - offset;
+                part.shown.data = part.text.slice(0, position);
+                part.tail.textContent = part.text.slice(position);
+                if (caret.parentNode !== part.wrapper) part.tail.before(caret);
+                promptCaret.hidden = true;
+            }
+            frame = requestAnimationFrame(type);
+        }
+
+        root.addEventListener('focusin', finish, { signal });
+        root.addEventListener('pointerdown', finish, { signal });
+        motion.addEventListener('change', finish, { signal });
+        frame = requestAnimationFrame(type);
+    })();
+</script>
