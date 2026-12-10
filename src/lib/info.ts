@@ -30,6 +30,12 @@ export interface EducationItem {
     details?: string[];
 }
 
+export interface CertificationItem {
+    title: string;
+    issuer?: string;
+    year: string;
+}
+
 export interface SkillCategory {
     category: string;
     items: string[];
@@ -47,7 +53,7 @@ export interface ResumeData {
     experience: ExperienceItem[];
     skills: SkillCategory[];
     education?: EducationItem[];
-    certifications?: string[];
+    certifications?: CertificationItem[];
 }
 
 export interface SiteMeta {

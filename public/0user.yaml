@@ -43,20 +43,48 @@ resume:
       filename: publickey.asc
   pgpFingerprint: AAAA AAAA AAAA AAAA AAAA AAAA AAAA
   experience:
-    - role: Senior Software Engineer
-      company: Example Company
-      period: 2023 — Present
+    - role: "HR Specialist / Talent Acquisition / Soft HR"
+      company: "AJU POLAND sp. z o.o."
+      location: "Bytyń"
+      period: "08.2025 – Present"
       description:
-        - Led feature development for a large-scale web application, improving reliability and performance.
-        - Designed and maintained internal tooling, CI pipelines, and automated testing strategies.
-        - Mentored junior engineers and drove code review and architecture discussions.
-    - role: Software Engineer
-      company: Example Company
-      period: 2021 — 2023
+        - "Hired more than 24 people in the first two months and another 25 in the following three months, including machine operators, accountants, production planners, sales staff, maintenance specialists, an IT specialist, and a Korean translator."
+        - "Developed and implemented HR standards, prepared annual performance reviews and salary scales, conducted exit interviews, and contributed to internal regulations."
+        - "Worked closely with the company’s Korean management."
+        - "Standardized onboarding and improved communication between HR and other departments as the company grew from about 65 employees to more than 110."
+    - role: "HR Specialist / People Lead / HR Operations"
+      company: "KINGIT sp. z o.o."
+      location: "Poznań"
+      period: "03.2017 – 07.2025"
       description:
-        - Built and shipped REST and GraphQL APIs backed by relational and NoSQL databases.
-        - Deployed and operated services on cloud infrastructure with monitoring and alerting.
-        - Collaborated across teams to plan and deliver multi-quarter product initiatives.
+        - "Advised companies of different sizes, including Volkswagen Group Polska, Żabka Polska, LKQ Polska, and N-iX, and managed client relationships and recruitment processes."
+        - "Collaborated with hiring managers, project managers, business development managers, and HR teams."
+        - "Led a team of nine employees and oversaw their performance and development."
+        - "Designed onboarding programs and training for IT recruiters."
+        - "Developed employee benefits and employer branding initiatives and focused on candidate experience."
+        - "Organized participation in industry conferences and trade fairs."
+        - "Analyzed HR data, forecasted trends, prepared reports, and implemented changes based on the findings."
+        - "Developed and implemented internal policies and regulations."
+        - "Oversaw payroll documentation and personnel files and processed employee and company documents."
+        - "Negotiated client contracts and ensured compliance with personal data protection requirements."
+        - "Implemented ATS and CRM systems and trained employees to use them."
+        - "Worked with accounting, legal, and employee benefits providers."
+        - "Served for one year as a part-time Product Owner for praca.info, working with two senior React developers and one PHP developer."
+    - role: "Recruitment Specialist (360 Recruiter)"
+      company: "Lobo HR"
+      location: "Poznań"
+      period: "11.2016 – 03.2017"
+      description:
+        - "Acquired clients and managed IT recruitment projects."
+        - "Identified candidates through direct search and headhunting and conducted interviews across a range of roles."
+        - "Delivered end-to-end temporary staffing projects."
+    - role: "Junior Recruitment Specialist"
+      company: "Lobo HR"
+      location: "Poznań"
+      period: "06.2015 – 10.2016"
+      description:
+        - "Recruited for production, security, machine operation, and driving roles."
+        - "Assisted with temporary staffing projects."
   skills:
     - category: Languages
       items:
@@ -90,6 +118,18 @@ resume:
         - Observability
         - Security Awareness
   education:
-    - degree: B.S. in Computer Science
-      institution: Example University
-      period: 2017 — 2021
+    - degree: "Bachelor’s degree in Mediaworking / Marketing Internetowy"
+      institution: "Collegium Da Vinci"
+      period: "2017 – 2020"
+    - degree: "Bachelor’s degree in Career Counseling & HR / Doradztwo zawodowe i personalne"
+      institution: "Adam Mickiewicz University in Poznań"
+      period: "2013 – 2016"
+  certifications:
+    - title: "Data Protection Officer (DPO)"
+      issuer: "DEKRA"
+      year: "2021"
+    - title: "Agile PM Foundation 2014"
+      issuer: "APMG International"
+      year: "2018"
+    - title: "Driving licence, category B"
+      year: "2010"
