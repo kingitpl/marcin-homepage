@@ -37,12 +37,15 @@ function linkClass(href: string) {
         );
       })}
       <span aria-hidden="true" class="hidden text-border sm:inline">|</span>
-      <GlobalSearch />
-      {otherLanguages.map((language) => (
-        <a href={localHref(language, languagePath)} hreflang={language} lang={language}
-          aria-label={`${copy.language} (${languageNames[language]})`}
-          class="shrink-0 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground">[{language.toUpperCase()}]</a>
-      ))}
+      <div class="inline-flex items-center gap-x-4 sm:gap-x-6">
+        <GlobalSearch />
+        <span aria-hidden="true" class="text-border">|</span>
+        {otherLanguages.map((language) => (
+          <a href={localHref(language, languagePath)} hreflang={language}
+            aria-label={`${copy.language} (${languageNames[language]})`}
+            class="shrink-0 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground">[{copy.languageLabel}: <span lang={language}>{language.toUpperCase()}</span>]</a>
+        ))}
+      </div>
       <span aria-hidden="true" class="hidden text-border sm:inline">|</span>
       <button
         type="button"

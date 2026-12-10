@@ -26,7 +26,7 @@ export const languageNames = { pl: 'Polski', en: 'English' };
 
 export const messages = {
     pl: {
-        navigation: 'Menu główne', language: 'Zmień język na angielski',
+        navigation: 'Menu główne', languageLabel: 'język', language: 'Zmień język na angielski',
         theme: 'motyw', dark: 'ciemny', light: 'jasny', switchTheme: 'Zmień motyw na',
         search: 'szukaj', searchArticles: 'Szukaj wpisów', navigate: 'Nawiguj',
         open: 'Otwórz', close: 'Zamknij', loading: 'Wczytywanie…',
@@ -38,7 +38,7 @@ export const messages = {
         backHome: 'Wróć na stronę główną',
     },
     en: {
-        navigation: 'Main navigation', language: 'Switch to Polish',
+        navigation: 'Main navigation', languageLabel: 'language', language: 'Switch to Polish',
         theme: 'theme', dark: 'dark', light: 'light', switchTheme: 'Switch theme to',
         search: 'search', searchArticles: 'Search articles', navigate: 'Navigate',
         open: 'Open', close: 'Close', loading: 'Loading…',
