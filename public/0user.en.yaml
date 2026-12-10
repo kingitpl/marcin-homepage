@@ -5,8 +5,6 @@ home:
   bioLanguage: en
   bio: |-
     I have worked in HR for more than 11 years. I currently work as an HR generalist for a manufacturing company 30 km from Poznań. Before that, I spent eight years co-building an IT recruitment agency. We placed an IT Director at Żabka and Project Managers at Volkswagen Group Polska, recruited IT specialists for a BMW hub, and built a team of more than 20 experienced developers for a US company. I also worked for one of Saudi Arabia’s leading foodtech companies.
-
-    I am also a Data Protection Officer.
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
@@ -16,11 +14,11 @@ site:
   ogImage: ''
 navigation:
   home: Home
-  archives: Archive
+  archives: Notes
   resume: Resume
 archive:
-  title: Blog
-  description: Notes on software engineering, performance, and the tools I use to build things.
+  title: Irregular Notes
+  description: Public notes, software recommendations, and tools that caught my attention.
 contacts:
 - label: email
   text: marcin@praca.info
@@ -39,17 +37,11 @@ resume:
   labels:
     title: Resume
     connect: Connect
-    download: Download CV
     summary: Profile Summary
     experience: Experience
     skills: Technical Skills
     education: Education
     certifications: Certifications
-  downloads:
-    cv:
-      text: cv.pdf
-      href: /cv.pdf
-      filename: marcin-laskowski-cv.pdf
   experience:
   - role: HR Generalist / Talent Acquisition
     company: AJU POLAND sp. z o.o.

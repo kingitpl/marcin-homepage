@@ -3,7 +3,7 @@ import SearchBar from './SearchBar'
 import { getAllTags, slugifyTag } from '../../lib/tags'
 import { searchPosts, type Post } from '../../lib/search'
 import { formatDisplayDate } from '../../lib/format'
-import { localHref, messages, type Locale } from '../../lib/i18n'
+import { localHref, messages, type Locale, notesPath } from '../../lib/i18n'
 
 export type ArchiveListProps = {
   posts?: Post[]
@@ -54,7 +54,7 @@ function PostItem({ post, locale }: { post: Post; locale: Locale }) {
           {formatDisplayDate(post.date, locale)}
         </time>
         <h3 className="text-base font-medium text-foreground transition-colors group-hover:text-accent">
-          <a href={localHref(locale, `/archives/${post.slug}`)}>{post.title}</a>
+          <a href={localHref(locale, `${notesPath}/${post.slug}`)}>{post.title}</a>
         </h3>
         {typeof post.readMinutes === 'number' && (
           <span className="font-mono text-[0.6875rem] text-muted-foreground/60">

@@ -1,7 +1,7 @@
 ---
 import GlobalSearch from './archives/GlobalSearch.astro';
 import { getInfo } from '../lib/info';
-import { getLocale, languageNames, localHref, locales, messages, withoutLocale } from '../lib/i18n';
+import { getLocale, languageNames, localHref, locales, messages, withoutLocale, notesPath } from '../lib/i18n';
 
 const locale = getLocale(Astro.url.pathname);
 const info = getInfo(locale);
@@ -10,7 +10,7 @@ const otherLanguages = locales.filter((language) => language !== locale);
 
 const links = [
   { href: '/', label: info.navigation.home },
-  { href: '/archives', label: info.navigation.archives },
+  { href: notesPath, label: info.navigation.archives },
   { href: '/resume', label: info.navigation.resume },
 ];
 const pagePath = withoutLocale(Astro.url.pathname);

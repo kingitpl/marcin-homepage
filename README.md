@@ -43,11 +43,11 @@ Open http://localhost:4321. Add `--host` to `pnpm dev` if you want to view it fr
 
 1. Sign in at [app.pagescms.org](https://app.pagescms.org/) with the GitHub account that has access to this repository. If prompted to install the Pages CMS GitHub App, select only `kingitpl/marcin-homepage`.
 2. Open the repository and select the branch you want to edit. Use a preview branch to review changes before publishing. Changes saved to `master` trigger the production deployment.
-3. **Strona i CV** edits the homepage, contact links, navigation labels, page headings and resume. **Wpisy** edits archive posts. Keep **Szkic** enabled until a post is ready to publish. Uploaded images and PDFs are public on deployment.
+3. **Strona i CV** edits the homepage, contact links, navigation labels, page headings and resume. **Wpisy** edits archive posts. Keep **Szkic** enabled until a post is ready to publish. Uploaded images are public on deployment.
 
 #### Languages
 
-Polish is the default and keeps the original URLs. English uses `/en/`. In Pages CMS, **Strona i CV** has separate Polish and English files (`public/0user.yaml` and `public/0user.en.yaml`). **Wpisy** uses one shared archive. The optional **Język wpisu** field describes the language of that article’s original content. Both site languages show the same article text.
+Polish is the default and keeps the original URLs. English uses `/en/`. In Pages CMS, **Strona i CV** has separate Polish and English files (`public/0user.yaml` and `public/0user.en.yaml`). **Wpisy** uses one shared archive at `/notatki/` and `/en/notes/`. The optional **Język wpisu** field describes the language of that article’s original content. Both site languages show the same article text.
 
 To add a language, extend the CMS locale list, add its profile file and interface strings, and add matching Astro routes.
 

@@ -3,10 +3,6 @@ media:
   label: Zdjęcia i grafiki
   input: public/images
   output: /images
-- name: documents
-  label: Dokumenty PDF
-  input: public/documents
-  output: /documents
 i18n:
   default: pl
   locales:
@@ -72,7 +68,7 @@ content:
       type: string
       required: true
   - name: archive
-    label: Strona archiwum
+    label: Strona notatek
     type: object
     fields:
     - name: title
@@ -130,10 +126,6 @@ content:
         label: Kontakt
         type: string
         required: true
-      - name: download
-        label: Przycisk pobrania
-        type: string
-        required: true
       - name: summary
         label: Podsumowanie
         type: string
@@ -154,29 +146,6 @@ content:
         label: Certyfikaty
         type: string
         required: true
-    - name: downloads
-      label: Pliki do pobrania
-      type: object
-      fields:
-      - name: cv
-        label: CV PDF
-        type: object
-        fields:
-        - name: text
-          label: Tekst odnośnika
-          type: string
-          required: true
-        - name: href
-          label: Plik PDF
-          type: file
-          required: true
-          options:
-            media: documents
-            extensions:
-            - pdf
-        - name: filename
-          label: Nazwa pobieranego pliku
-          type: string
     - name: experience
       label: Doświadczenie
       type: object

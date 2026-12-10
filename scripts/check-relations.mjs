@@ -15,6 +15,7 @@ assert.equal(slugifyTag('react_native'), slugifyTag('React Native'));
 const published = ['post-a', 'post-b'];
 const body = [
   'See [post b](/archives/post-b) and [again](/archives/post-b/#section).',
+  'Localized links: [Polish](/notatki/post-b) and [English](/en/notes/post-b).',
   'Unknown: [draft](/archives/post-c).',
   '```md',
   '[example](/archives/post-b)',

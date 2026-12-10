@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { getArchiveEntries } from '../lib/archive_data'
+import { notesPath } from '../lib/i18n'
 import { info } from '../lib/info'
 import { escapeXml } from '../lib/xml'
 
@@ -9,7 +10,7 @@ export const GET: APIRoute = async () => {
 
   const items = entries
     .map((entry) => {
-      const url = `${site}/archives/${entry.id}/`
+      const url = `${site}${notesPath}/${entry.id}/`
       return `<item>
   <title>${escapeXml(entry.data.title)}</title>
   <link>${escapeXml(url)}</link>

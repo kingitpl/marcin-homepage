@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro'
 import { getArchivePosts } from '../lib/archive_data'
 import { getAllTags } from '../lib/tags'
-import { locales, localPath } from '../lib/i18n'
+import { locales, localPath, notesPath } from '../lib/i18n'
 import { escapeXml } from '../lib/xml'
 
 export const GET: APIRoute = async () => {
@@ -9,8 +9,8 @@ export const GET: APIRoute = async () => {
   const posts = await getArchivePosts()
 
   const routes: Array<{ loc: string; lastmod?: string }> = [
-    ...locales.flatMap((locale) => ['/', '/archives/', '/resume/'].map((path) => ({ loc: localPath(locale, path) }))),
-    ...posts.map((post) => ({ loc: `/archives/${post.slug}/`, lastmod: post.date })),
+    ...locales.flatMap((locale) => ['/', `${notesPath}/`, '/resume/'].map((path) => ({ loc: localPath(locale, path) }))),
+    ...posts.map((post) => ({ loc: `${notesPath}/${post.slug}/`, lastmod: post.date })),
     ...getAllTags(posts).flatMap((tag) => locales.map((locale) => ({ loc: localPath(locale, `/tags/${tag.slug}/`) }))),
   ]
 

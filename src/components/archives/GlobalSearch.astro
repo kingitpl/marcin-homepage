@@ -1,5 +1,5 @@
 ---
-import { getLocale, messages } from '../../lib/i18n';
+import { getLocale, messages, notesPath } from '../../lib/i18n';
 const copy = messages[getLocale(Astro.url.pathname)];
 ---
 <button
@@ -68,7 +68,7 @@ const copy = messages[getLocale(Astro.url.pathname)];
 <script>
   import { searchPosts, type Post } from '../../lib/search'
   import { formatDisplayDate } from '../../lib/format'
-  import { getLocale, localHref, messages } from '../../lib/i18n'
+  import { getLocale, localHref, messages, notesPath } from '../../lib/i18n'
   import { withBase } from '../../lib/paths'
 
   const openButton = document.querySelector<HTMLButtonElement>('[data-search-open]')
@@ -134,7 +134,7 @@ const copy = messages[getLocale(Astro.url.pathname)];
 
     const buildRow = (post: Post, index: number) => {
       const row = document.createElement('a')
-      row.href = localHref(locale, `/archives/${post.slug}`)
+      row.href = localHref(locale, `${notesPath}/${post.slug}`)
       row.dataset.result = 'true'
       row.dataset.index = String(index)
 
@@ -297,7 +297,7 @@ const copy = messages[getLocale(Astro.url.pathname)];
         const post = results[active]
         if (post) {
           event.preventDefault()
-          window.location.assign(localHref(locale, `/archives/${post.slug}`))
+          window.location.assign(localHref(locale, `${notesPath}/${post.slug}`))
         }
       }
     })

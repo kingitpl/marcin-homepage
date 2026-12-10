@@ -2,7 +2,7 @@
 import type { Post } from '../../lib/search'
 import { slugifyTag } from '../../lib/tags'
 import { formatDisplayDate } from '../../lib/format'
-import { localHref, messages, type Locale } from '../../lib/i18n'
+import { localHref, messages, type Locale, notesPath } from '../../lib/i18n'
 
 interface Props {
   post: Post
@@ -16,7 +16,7 @@ const { post, locale } = Astro.props
     <time datetime={post.date} class="font-mono text-xs tabular-nums text-muted-foreground/60">
       {formatDisplayDate(post.date, locale)}
     </time>
-    <h2 class="text-base font-medium text-foreground transition-colors group-hover:text-accent"><a href={localHref(locale, `/archives/${post.slug}`)}>{post.title}</a></h2>
+    <h2 class="text-base font-medium text-foreground transition-colors group-hover:text-accent"><a href={localHref(locale, `${notesPath}/${post.slug}`)}>{post.title}</a></h2>
     {typeof post.readMinutes === 'number' && (
       <span class="font-mono text-[0.6875rem] text-muted-foreground/60">
         {post.readMinutes} {messages[locale].read}

@@ -10,12 +10,6 @@ export interface ContactLink {
     rel?: string;
 }
 
-export interface DownloadItem {
-    text: string;
-    href: string;
-    filename?: string;
-}
-
 export interface ExperienceItem {
     role: string;
     company?: string;
@@ -46,15 +40,11 @@ export interface ResumeData {
     labels: {
         title: string;
         connect: string;
-        download: string;
         summary: string;
         experience: string;
         skills: string;
         education: string;
         certifications: string;
-    };
-    downloads: {
-        cv: DownloadItem;
     };
     experience: ExperienceItem[];
     skills: SkillCategory[];

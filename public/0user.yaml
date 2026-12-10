@@ -5,8 +5,6 @@ home:
   bioLanguage: pl
   bio: |-
     Od ponad 11 lat w branży HR. Obecnie pracuję jako generalista HR dla firmy produkcyjnej 30 km od Poznania. Wcześniej, przez 8 lat współtworzyłem agencję rekrutacyjną IT, która rekrutowała z sukcesem m.in. Dyrektora IT dla Żabki i Kierowników Projektu dla Volkswagen Group Polska, specjalistów IT dla jednego z HUBów BMW oraz rekrutowała ponad 20-osobowy zespół doświadczonych developerów dla firmy z USA. Pracowałem również dla jednego z liderów branży foodtech w Arabii Saudyjskiej.
-
-    Jestem również Inspektorem Ochrony Danych.
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
@@ -16,11 +14,11 @@ site:
   ogImage: ''
 navigation:
   home: Start
-  archives: Archiwum
+  archives: Notatki
   resume: CV
 archive:
-  title: Blog
-  description: Notatki o tworzeniu oprogramowania, wydajności i narzędziach, z których korzystam.
+  title: Nieregularnik
+  description: Publiczne notatki, polecenia oprogramowania i narzędzia, które zwróciły moją uwagę.
 contacts:
 - label: email
   text: marcin@praca.info
@@ -39,17 +37,11 @@ resume:
   labels:
     title: CV
     connect: Kontakt
-    download: Pobierz CV
     summary: Profil zawodowy
     experience: Doświadczenie
     skills: Umiejętności techniczne
     education: Wykształcenie
     certifications: Certyfikaty i uprawnienia
-  downloads:
-    cv:
-      text: cv.pdf
-      href: /cv.pdf
-      filename: marcin-laskowski-cv.pdf
   experience:
   - role: HR Generalist / Talent Acquisition
     company: AJU POLAND sp. z o.o.

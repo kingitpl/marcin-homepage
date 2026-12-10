@@ -6,7 +6,7 @@ import { ChevronRight, Calendar, Clock } from '@lucide/astro';
 import { slugifyTag } from '../../lib/tags';
 import { formatLongDate } from '../../lib/format';
 import { absoluteUrl } from '../../lib/paths';
-import { getLocale, localHref, messages } from '../../lib/i18n';
+import { getLocale, localHref, messages, notesPath } from '../../lib/i18n';
 import { getInfo } from '../../lib/info';
 import '../../styles/archives.css';
 import 'katex/dist/katex.min.css';
@@ -38,7 +38,7 @@ const tocItems = safeHeadings
 const tagList: string[] = Array.isArray(tags) ? tags : [];
 const displayTag = (t: string) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 
-const pageUrl = absoluteUrl(`/archives/${archive.id}/`);
+const pageUrl = absoluteUrl(`${notesPath}/${archive.id}/`);
 ---
 
 <Base title={title} description={description} ogImage={ogImage} type="article">
@@ -53,7 +53,7 @@ const pageUrl = absoluteUrl(`/archives/${archive.id}/`);
               </li>
               <li class="flex items-center gap-1">
                 <ChevronRight size={12} class="opacity-60" aria-hidden="true" />
-                <a href={localHref(locale, '/archives')} class="transition-colors hover:text-foreground">{navigation.archives}</a>
+                <a href={localHref(locale, notesPath)} class="transition-colors hover:text-foreground">{navigation.archives}</a>
               </li>
               <li class="flex items-center gap-1">
                 <ChevronRight size={12} class="opacity-60" aria-hidden="true" />
@@ -108,7 +108,7 @@ const pageUrl = absoluteUrl(`/archives/${archive.id}/`);
                       {cites.map((ref) => (
                         <li>
                           <a
-                            href={localHref(locale, `/archives/${ref.slug}`)}
+                            href={localHref(locale, `${notesPath}/${ref.slug}`)}
                             class="text-sm text-muted-foreground transition-colors hover:text-accent"
                           >
                             {ref.title}
@@ -125,7 +125,7 @@ const pageUrl = absoluteUrl(`/archives/${archive.id}/`);
                       {citedBy.map((ref) => (
                         <li>
                           <a
-                            href={localHref(locale, `/archives/${ref.slug}`)}
+                            href={localHref(locale, `${notesPath}/${ref.slug}`)}
                             class="text-sm text-muted-foreground transition-colors hover:text-accent"
                           >
                             {ref.title}

@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Navigation from '../components/Navigation.astro';
 import { getInfo } from '../lib/info.ts';
-import { getLocale, locales, localPath, withoutLocale } from '../lib/i18n';
+import { getLocale, locales, localPath, withoutLocale, notesPath } from '../lib/i18n';
 import { absoluteUrl, pageUrl, withBase } from '../lib/paths.ts';
 
 interface BaseProps { title?: string; description?: string; ogImage?: string; type?: 'website' | 'article' }
@@ -76,7 +76,7 @@ const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
         "url": siteUrl,
         "potentialAction": {
           "@type": "SearchAction",
-          "target": `${absoluteUrl(localPath(locale, '/archives'))}?q={search_term_string}`,
+          "target": `${absoluteUrl(localPath(locale, notesPath))}?q={search_term_string}`,
           "query-input": "required name=search_term_string"
         }
       }).replace(/</g, '\\u003c')} />

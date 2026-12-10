@@ -1,8 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { Download, Shield, Briefcase, GraduationCap, Award } from '@lucide/astro';
+import { Shield, Briefcase, GraduationCap, Award } from '@lucide/astro';
 import { getInfo } from "../../lib/info";
-import { withBase } from "../../lib/paths";
 import { getLocale } from "../../lib/i18n";
 
 const info = getInfo(getLocale(Astro.url.pathname));
@@ -22,30 +21,7 @@ const { resume, contacts } = info;
             </h2>
 
             <div class="mb-10 p-4 border border-border/70 bg-card rounded-lg">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex flex-col gap-1.5 text-sm min-w-0">
-                        <div>
-                            [cv: <a
-                                href={withBase(resume.downloads.cv.href)}
-                                download={resume.downloads.cv.filename ?? "cv.pdf"}
-                                class="text-muted-foreground underline underline-offset-2 decoration-accent/50 hover:text-accent hover:decoration-accent transition-colors font-medium"
-                            >{resume.downloads.cv.text}</a>]
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 shrink-0">
-                        <a
-                            href={withBase(resume.downloads.cv.href)}
-                            download={resume.downloads.cv.filename ?? "cv.pdf"}
-                            class="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-foreground text-background hover:bg-foreground/90 transition-colors"
-                        >
-                            <span aria-hidden="true" class="opacity-70">&gt; [</span>
-                            <Download size={14} /> {resume.labels.download}
-                            <span aria-hidden="true" class="opacity-40">]</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-border/60 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                     {contacts.map((contact) => (
                         <div>
                             [{contact.label}: <a

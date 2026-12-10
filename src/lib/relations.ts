@@ -34,7 +34,7 @@ export const MAX_AFFINITY_PER_NODE = 3;
 
 // shortcut: reference-style and HTML links are not detected, upgrade to an AST walk if they matter.
 const CODE = /```[\s\S]*?```|`[^`\n]*`/g;
-const INTERNAL_LINK = /\]\(\s*\/archives\/([^)\s#?]+)/g;
+const INTERNAL_LINK = /\]\(\s*\/(?:archives|notatki|en\/(?:archives|notes))\/([^)\s#?]+)/g;
 
 /** Explicit references are the published post links written inside a post body. */
 export function extractCitations(body: string, publishedSlugs: Iterable<string>): string[] {

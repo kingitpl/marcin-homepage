@@ -92,6 +92,12 @@ export default defineConfig({
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : 'https://kingitpl.github.io',
     base,
+    redirects: {
+        '/archives': '/notatki',
+        '/archives/[slug]': '/notatki/[slug]',
+        '/en/archives': '/en/notes',
+        '/en/archives/[slug]': '/en/notes/[slug]',
+    },
     integrations: [react()],
     vite: {
         plugins: [yamlPlugin, tailwindcss()],

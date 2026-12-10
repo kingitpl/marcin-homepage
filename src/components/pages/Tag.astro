@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { ChevronRight } from "@lucide/astro";
 import PostRow from "../archives/PostRow.astro";
 import type { Post } from "../../lib/search";
-import { getLocale, localHref, messages } from '../../lib/i18n';
+import { getLocale, localHref, messages, notesPath } from '../../lib/i18n';
 import { getInfo } from '../../lib/info';
 
 interface Props {
@@ -27,7 +27,7 @@ const { navigation } = getInfo(locale);
           </li>
           <li class="flex items-center gap-1.5">
             <ChevronRight size={12} class="opacity-60" />
-            <a href={localHref(locale, '/archives')} class="transition-colors hover:text-foreground">{navigation.archives}</a>
+            <a href={localHref(locale, notesPath)} class="transition-colors hover:text-foreground">{navigation.archives}</a>
           </li>
           <li class="flex items-center gap-1.5">
             <ChevronRight size={12} class="opacity-60" />
