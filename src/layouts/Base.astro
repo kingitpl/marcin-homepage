@@ -12,7 +12,8 @@ const route = withoutLocale(Astro.url.pathname).replace(/\/+$/, '') || '/';
 const { title = info.site.title, description = info.site.description, ogImage, type = 'website' } = Astro.props as BaseProps;
 const siteName = info.site.name;
 const siteUrl = absoluteUrl('/').replace(/\/+$/, '');
-const canonical = type === 'article' ? absoluteUrl(route) : pageUrl(Astro.url.pathname);
+const canonicalRoute = route === '/' ? route : `${route}/`;
+const canonical = type === 'article' ? absoluteUrl(canonicalRoute) : pageUrl(Astro.url.pathname);
 const siteLocale = info.site.locale ?? (locale === 'pl' ? 'pl_PL' : 'en_US');
 const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
 ---
@@ -61,10 +62,10 @@ const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
             <link rel="canonical" href={canonical}/>}
 
     {type !== 'article' && route !== '/404' && locales.map((language) => (
-      <link rel="alternate" hreflang={language} href={absoluteUrl(localPath(language, route))}/>
+      <link rel="alternate" hreflang={language} href={absoluteUrl(localPath(language, canonicalRoute))}/>
     ))}
     {type !== 'article' && route !== '/404' && (
-      <link rel="alternate" hreflang="x-default" href={absoluteUrl(route)}/>
+      <link rel="alternate" hreflang="x-default" href={absoluteUrl(canonicalRoute)}/>
     )}
     <title>{title}</title>
     {siteUrl && (

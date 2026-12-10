@@ -38,7 +38,7 @@ const tocItems = safeHeadings
 const tagList: string[] = Array.isArray(tags) ? tags : [];
 const displayTag = (t: string) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 
-const pageUrl = absoluteUrl(`/archives/${archive.id}`);
+const pageUrl = absoluteUrl(`/archives/${archive.id}/`);
 ---
 
 <Base title={title} description={description} ogImage={ogImage} type="article">

@@ -14,7 +14,8 @@ const links = [
   { href: '/resume', label: info.navigation.resume },
 ];
 const pagePath = withoutLocale(Astro.url.pathname);
-const languagePath = (pagePath === '/404' ? '/' : pagePath.replace(/\/+$/, '') || '/') + Astro.url.search;
+const route = pagePath.replace(/\/+$/, '') || '/';
+const languagePath = (route === '/404' ? '/' : route) + Astro.url.search;
 function isActiveHref(href: string) {
   if (href === '/') return pagePath === '/';
   return pagePath === href || pagePath.startsWith(href + '/');
