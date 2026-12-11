@@ -282,6 +282,10 @@ content:
         label: Polski
       - value: en
         label: English
+  - name: translationKey
+    label: Klucz tłumaczenia
+    description: Wpisz ten sam klucz w polskiej i angielskiej wersji artykułu.
+    type: string
   - name: body
     label: Treść
     type: rich-text

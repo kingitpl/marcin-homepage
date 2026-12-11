@@ -6,15 +6,16 @@ import { ChevronRight, Calendar, Clock } from '@lucide/astro';
 import { slugifyTag } from '../../lib/tags';
 import { formatLongDate } from '../../lib/format';
 import { absoluteUrl } from '../../lib/paths';
-import { getLocale, localHref, messages, notesPath } from '../../lib/i18n';
+import { getLocale, localHref, localPath, locales, messages, notesPath, type Locale } from '../../lib/i18n';
 import { getInfo } from '../../lib/info';
 import '../../styles/archives.css';
 import 'katex/dist/katex.min.css';
 
-const { archive, cites, citedBy } = Astro.props as {
+const { archive, cites, citedBy, translations } = Astro.props as {
   archive: import('astro:content').CollectionEntry<'archives'>;
   cites: { slug: string; title: string }[];
   citedBy: { slug: string; title: string }[];
+  translations: Partial<Record<Locale, string>>;
 };
 const { title, description, date, tags, ogImage, language } = archive.data;
 const locale = getLocale(Astro.url.pathname);
@@ -38,10 +39,18 @@ const tocItems = safeHeadings
 const tagList: string[] = Array.isArray(tags) ? tags : [];
 const displayTag = (t: string) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 
-const pageUrl = absoluteUrl(`${notesPath}/${archive.id}/`);
+const translatedRoutes: Partial<Record<Locale, string>> = {};
+for (const language of locales) {
+  const slug = translations[language];
+  if (slug) translatedRoutes[language] = `${notesPath}/${slug}/`;
+}
+const canonicalPath = translatedRoutes.pl && translatedRoutes.en
+  ? localPath(language, `${notesPath}/${archive.id}/`)
+  : `${notesPath}/${archive.id}/`;
+const pageUrl = absoluteUrl(canonicalPath);
 ---
 
-<Base title={title} description={description} ogImage={ogImage} type="article">
+<Base title={title} description={description} ogImage={ogImage} type="article" canonicalPath={canonicalPath} languageRoutes={translatedRoutes}>
   <div id="main-content" class="flex-1">
     <div class="mx-auto w-full max-w-6xl px-5 py-10 sm:px-6 sm:py-14">
       <div class="mx-auto xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-14">

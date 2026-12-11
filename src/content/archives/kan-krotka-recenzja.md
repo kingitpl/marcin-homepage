@@ -3,6 +3,7 @@ title: "Kan – prosta tablica zadań z opcją własnego serwera"
 description: "Krótka recenzja Kan. Ciekawa alternatywa trello w wersji selfhosted"
 date: 2026-10-10
 language: pl
+translationKey: kan-review
 tags:
   - selfhosted
   - kanban

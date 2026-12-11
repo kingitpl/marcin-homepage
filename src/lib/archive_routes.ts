@@ -1,10 +1,21 @@
 import type { GetStaticPaths } from 'astro';
+import type { Locale } from './i18n';
 import { formatArchivePost, getArchiveEntries, getArchivePosts } from './archive_data';
 import { buildGraph } from './relations';
 import { getAllTags, slugifyTag } from './tags';
 
 export const getArticlePaths = (async () => {
   const entries = await getArchiveEntries();
+  const translations = new Map<string, Partial<Record<Locale, string>>>();
+  for (const { id, data: { translationKey, language } } of entries) {
+    if (!translationKey) continue;
+
+    const slugs = translations.get(translationKey) ?? {};
+    if (slugs[language]) throw new Error(`Duplicate ${language} translation for "${translationKey}"`);
+    slugs[language] = id;
+    translations.set(translationKey, slugs);
+  }
+
   const posts = entries.map(formatArchivePost);
   const bodies = new Map(entries.map((entry) => [entry.id, (entry as { body?: string }).body ?? '']));
   const graph = buildGraph(posts, bodies);
@@ -23,6 +34,7 @@ export const getArticlePaths = (async () => {
       params: { slug: archive.id },
       props: {
         archive,
+        translations: translations.get(archive.data.translationKey ?? '') ?? {},
         cites: (node?.cites ?? []).map(reference),
         citedBy: (citedBy.get(archive.id) ?? []).map(reference),
       },

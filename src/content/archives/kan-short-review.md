@@ -3,6 +3,7 @@ title: "Kan – a simple task board you can self-host"
 description: "A short review of Kan. An interesting self-hosted alternative to Trello."
 date: 2026-10-10
 language: en
+translationKey: kan-review
 tags:
   - selfhosted
   - kanban

@@ -2,18 +2,21 @@
 import "../styles/global.css";
 import Navigation from '../components/Navigation.astro';
 import { getInfo } from '../lib/info.ts';
-import { getLocale, locales, localPath, withoutLocale, notesPath } from '../lib/i18n';
+import { getLocale, locales, localPath, withoutLocale, notesPath, type Locale } from '../lib/i18n';
 import { absoluteUrl, pageUrl, withBase } from '../lib/paths.ts';
 
-interface BaseProps { title?: string; description?: string; ogImage?: string; type?: 'website' | 'article' }
+interface BaseProps { title?: string; description?: string; ogImage?: string; type?: 'website' | 'article'; canonicalPath?: string; languageRoutes?: Partial<Record<Locale, string>> }
 const locale = getLocale(Astro.url.pathname);
 const info = getInfo(locale);
 const route = withoutLocale(Astro.url.pathname).replace(/\/+$/, '') || '/';
-const { title = info.site.title, description = info.site.description, ogImage, type = 'website' } = Astro.props as BaseProps;
+const { title = info.site.title, description = info.site.description, ogImage, type = 'website', canonicalPath, languageRoutes } = Astro.props as BaseProps;
 const siteName = info.site.name;
 const siteUrl = absoluteUrl('/').replace(/\/+$/, '');
 const canonicalRoute = route === '/' ? route : `${route}/`;
-const canonical = type === 'article' ? absoluteUrl(canonicalRoute) : pageUrl(Astro.url.pathname);
+const canonical = canonicalPath ? absoluteUrl(canonicalPath) : pageUrl(Astro.url.pathname);
+const alternateLanguages = locales.filter((language) =>
+    route !== '/404' && (type !== 'article' || Boolean(languageRoutes?.pl && languageRoutes?.en && languageRoutes[language]))
+);
 const siteLocale = info.site.locale ?? (locale === 'pl' ? 'pl_PL' : 'en_US');
 const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
 ---
@@ -61,8 +64,8 @@ const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
     {canonical &&
             <link rel="canonical" href={canonical}/>}
 
-    {type !== 'article' && route !== '/404' && locales.map((language) => (
-      <link rel="alternate" hreflang={language} href={absoluteUrl(localPath(language, canonicalRoute))}/>
+    {alternateLanguages.map((language) => (
+      <link rel="alternate" hreflang={language} href={absoluteUrl(localPath(language, languageRoutes?.[language] ?? canonicalRoute))}/>
     ))}
     {type !== 'article' && route !== '/404' && (
       <link rel="alternate" hreflang="x-default" href={absoluteUrl(canonicalRoute)}/>
@@ -83,7 +86,7 @@ const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
     )}
 </head>
 <body class="font-sans antialiased bg-background text-foreground flex flex-col min-h-screen">
-<Navigation />
+<Navigation languageRoutes={languageRoutes} />
 <main class="flex-grow flex flex-col">
 <slot/>
 </main>

@@ -1,8 +1,13 @@
 ---
 import GlobalSearch from './archives/GlobalSearch.astro';
 import { getInfo } from '../lib/info';
-import { getLocale, languageNames, localHref, locales, messages, withoutLocale, notesPath, cvPath } from '../lib/i18n';
+import { getLocale, languageNames, localHref, locales, messages, withoutLocale, notesPath, cvPath, type Locale } from '../lib/i18n';
 
+interface Props {
+  languageRoutes?: Partial<Record<Locale, string>>;
+}
+
+const { languageRoutes } = Astro.props;
 const locale = getLocale(Astro.url.pathname);
 const info = getInfo(locale);
 const copy = messages[locale];
@@ -15,7 +20,7 @@ const links = [
 ];
 const pagePath = withoutLocale(Astro.url.pathname);
 const route = pagePath.replace(/\/+$/, '') || '/';
-const languagePath = (route === '/404' ? '/' : route) + Astro.url.search;
+const languagePath = route === '/404' ? '/' : route;
 function isActiveHref(href: string) {
   if (href === '/') return pagePath === '/';
   return pagePath === href || pagePath.startsWith(href + '/');
@@ -41,7 +46,7 @@ function linkClass(href: string) {
         <GlobalSearch />
         <span aria-hidden="true" class="text-border">|</span>
         {otherLanguages.map((language) => (
-          <a href={localHref(language, languagePath)} hreflang={language}
+          <a href={localHref(language, (languageRoutes?.[language] ?? languagePath) + Astro.url.search)} hreflang={language}
             aria-label={`${copy.language} (${languageNames[language]})`}
             class="shrink-0 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground">[{copy.languageLabel}: {locale.toUpperCase()}]</a>
         ))}

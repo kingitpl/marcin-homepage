@@ -14,7 +14,8 @@ const archives = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().optional().default(false),
     ogImage: z.string().optional(),
-    language: z.enum(['pl', 'en']).default('en')
+    language: z.enum(['pl', 'en']).default('en'),
+    translationKey: z.string().trim().min(1).optional()
   })
 });
 
