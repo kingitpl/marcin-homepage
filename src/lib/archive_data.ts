@@ -1,10 +1,12 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Post } from './search';
+import type { Locale } from './i18n';
 
 export type ArchiveEntry = CollectionEntry<'archives'>;
 
 export interface ArchiveDataOptions {
   includeDrafts?: boolean;
+  language?: Locale;
 }
 
 export const WORDS_PER_MINUTE = 230;
@@ -33,7 +35,7 @@ export function calculateReadMinutes(words: number, wordsPerMinute: number = WOR
   return Math.max(1, Math.round(words / wordsPerMinute));
 }
 
-export function formatArchivePost(entry: ArchiveEntry): Post {
+export function formatArchivePost(entry: ArchiveEntry): Post & { language: Locale } {
   const body = (entry as { body?: string }).body ?? '';
   const wordCount = countWords(body);
   const readMinutes = calculateReadMinutes(wordCount);
@@ -45,6 +47,7 @@ export function formatArchivePost(entry: ArchiveEntry): Post {
 
   return {
     slug: entry.id,
+    language: entry.data.language,
     title: entry.data.title,
     date: dateStr,
     excerpt: entry.data.description,
@@ -56,10 +59,10 @@ export function formatArchivePost(entry: ArchiveEntry): Post {
 }
 
 export async function getArchiveEntries(options: ArchiveDataOptions = {}): Promise<ArchiveEntry[]> {
-  const { includeDrafts = false } = options;
+  const { includeDrafts = false, language } = options;
 
   const entries = await getCollection('archives', (entry) => {
-    return includeDrafts || !entry.data.draft;
+    return (includeDrafts || !entry.data.draft) && (!language || entry.data.language === language);
   });
 
   entries.sort((a, b) => {
@@ -71,7 +74,7 @@ export async function getArchiveEntries(options: ArchiveDataOptions = {}): Promi
   return entries;
 }
 
-export async function getArchivePosts(options: ArchiveDataOptions = {}): Promise<Post[]> {
+export async function getArchivePosts(options: ArchiveDataOptions = {}): Promise<Array<Post & { language: Locale }>> {
   const entries = await getArchiveEntries(options);
   return entries.map(formatArchivePost);
 }

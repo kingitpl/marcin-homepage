@@ -42,12 +42,13 @@ export const getArticlePaths = (async () => {
   });
 }) satisfies GetStaticPaths;
 
-export async function getTagPaths() {
+export async function getTagPaths(locale: Locale) {
   const posts = await getArchivePosts();
   const tags = getAllTags(posts);
+  const localizedPosts = posts.filter((post) => post.language === locale);
 
   return tags.map((tagInfo) => {
-    const matchingPosts = posts.filter((post) =>
+    const matchingPosts = localizedPosts.filter((post) =>
       post.tags?.some((t) => slugifyTag(t) === tagInfo.slug)
     );
     return {
