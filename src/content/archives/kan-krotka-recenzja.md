@@ -7,12 +7,16 @@ tags:
   - selfhosted
   - kanban
   - opensource
-  - zarzadzaniezadaniami
+  - trello
 draft: true
 ---
 
-Korzystam z [Kan na kan.bn](https://kan.bn/) i jestem zadowolony. To otwartoźródłowa alternatywa dla Trello, oparta na tablicach, listach i kartach. Na jednej tablicy widać, co jest do zrobienia, co jest w toku i co można już odhaczyć. Do tego dochodzą etykiety, filtry i komentarze do kart. Kan obsługuje też import tablic z Trello.
+Korzystam z [Kan na kan.bn](https://kan.bn/) i jestem zadowolony. To otwartoźródłowa alternatywa dla Trello, oparta na tablicach, listach i kartach. Kan pozwala też importować tablice z Trello.
 
-Na razie zostaję przy wersji hostowanej przez twórców. W przyszłości rozważam przeniesienie Kan na własny serwer. Projekt udostępnia [kod na GitHubie](https://github.com/kanbn/kan), a [instrukcja self-hostingu](https://docs.kan.bn/self-hosting/introduction) opisuje instalację z Docker Compose i PostgreSQL. Przed przeprowadzką chciałbym sprawdzić, jak przenieść obecne tablice i jak odtworzyć dane z kopii zapasowej.
+![Przykładowa tablica Kan w ciemnym motywie](https://github.com/user-attachments/assets/8490104a-cd5d-49de-afc2-152fd8a93119)
 
-Jeśli szukasz prostej tablicy do ogarniania zadań i cenisz sobie możliwość samodzielnego hostowania, warto rzucić okiem na Kan.
+*Zrzut ekranu z [repozytorium projektu Kan](https://github.com/kanbn/kan#screenshot).*
+
+Na razie wersja hostowana przez twórców w zupełności mi wystarcza, bo po tablice kanbanowe sięgam sporadycznie. W przyszłości rozważam uruchomienie Kan na własnym serwerze. [Kod projektu](https://github.com/kanbn/kan) jest dostępny na GitHubie, a [instrukcja samodzielnego hostowania](https://docs.kan.bn/self-hosting/introduction) opisuje instalację z Docker Compose i PostgreSQL.
+
+Jeśli szukasz prostej tablicy do ogarniania zadań i cenisz sobie możliwość samodzielnego hostowania, warto rzucić okiem na Kan :)
