@@ -1,6 +1,6 @@
 ---
 title: "Kan – prosta tablica zadań z opcją własnego serwera"
-description: "Krótka recenzja Kan. Jak sprawdza się wersja na kan.bn i dlaczego rozważam własną instalację."
+description: "Krótka recenzja Kan. Ciekawa alternatywa trello w wersji selfhosted"
 date: 2026-12-11
 language: pl
 tags:
@@ -11,7 +11,7 @@ tags:
 draft: true
 ---
 
-Korzystam z [Kan na kan.bn](https://kan.bn/) i jestem zadowolony. To otwartoźródłowa alternatywa dla Trello, oparta na tablicach, listach i kartach. Kan pozwala też importować tablice z Trello.
+Korzystam z [Kan na kan.bn](https://kan.bn/). To otwartoźródłowa alternatywa dla Trello, oparta na tablicach, listach i kartach. Kan pozwala też importować tablice z Trello.
 
 ![Przykładowa tablica Kan w ciemnym motywie](https://github.com/user-attachments/assets/8490104a-cd5d-49de-afc2-152fd8a93119)
 
