@@ -1,6 +1,6 @@
 ---
 title: "Lokomotywa – Julian Tuwim"
-description: "Wiersz Juliana Tuwima, w którym rytm słów naśladuje rozpędzający się pociąg."
+description: "Jeden z najbardziej znanych wierszy J. Tuwima."
 date: 2026-12-12
 language: pl
 translationKey: lokomotywa-julian-tuwim
