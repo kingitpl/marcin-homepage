@@ -12,6 +12,8 @@ tags:
 draft: false
 ---
 
+![Parowóz ciągnie cztery wagony z krowami, końmi, pasażerami jedzącymi kiełbaski i bananami.](/images/lokomotywa-julian-tuwim.webp)
+
 Stoi na stacji lokomotywa,  
 Ciężka, ogromna i pot z niej spływa:  
 Tłusta oliwa.  
