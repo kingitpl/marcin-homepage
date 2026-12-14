@@ -4,7 +4,7 @@ home:
   heading: Laskowski Marcin
   bioLanguage: en
   bio: |-
-    I’ve worked in HR for over 11 years. I’m now an HR generalist at a manufacturing company. Before that, I spent eight years co-building KINGIT, an IT recruitment agency. I worked with Volkswagen Group Polska, Żabka Polska, Solwit, LKQ Polska, The Chefz, Hochland Polska, and Fabres.
+    I’ve worked in HR for over 11 years. I’m now an HR generalist at a manufacturing company. Before that, I spent eight years co-building KINGIT, an IT recruitment agency. I worked with Volkswagen Group Polska, Żabka Polska, Solwit, LKQ Polska, The Chefz, Hochland Polska, Fabres, and over a dozen startups.
   services:
     heading: "How I can help"
     contactPrompt: "Tell me who you’re looking for or what you want to build."
@@ -15,7 +15,7 @@ home:
       description: "I help manufacturing and tech companies find the right people. I can run the entire hiring process or help with specific stages, from defining the role to interviewing candidates."
     - icon: product
       title: MVP
-      description: "Have an idea for an app? I’ll help you decide what the first version needs and find a team of freelancers to build it."
+      description: "Have an idea for an app or a digital product and want to avoid working with a software agency? I’ll help you put together a freelance team to bring your idea to life. AI still needs supervision :)"
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
