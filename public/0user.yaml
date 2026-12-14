@@ -4,12 +4,23 @@ home:
   heading: Laskowski Marcin
   bioLanguage: pl
   bio: |-
-    Od ponad 11 lat w branży HR. Obecnie pracuję jako generalista HR dla firmy produkcyjnej 30 km od Poznania. Wcześniej, przez 8 lat współtworzyłem agencję rekrutacyjną IT, która rekrutowała z sukcesem m.in. Dyrektora IT dla Żabki i Kierowników Projektu dla Volkswagen Group Polska, specjalistów IT dla jednego z HUBów BMW oraz rekrutowała ponad 20-osobowy zespół doświadczonych developerów dla firmy z USA. Pracowałem również dla jednego z liderów branży foodtech w Arabii Saudyjskiej.
+    Od ponad 11 lat pracuję w HR. Dziś wspieram firmę produkcyjną jako generalista HR. Wcześniej przez osiem lat współtworzyłem agencję rekrutacyjną IT.
+  services:
+    heading: "W czym mogę pomóc"
+    contactPrompt: "Opowiedz mi, kogo szukasz lub co chcesz zbudować."
+    contactLabel: "Umów rozmowę"
+    items:
+    - icon: recruitment
+      title: "Rekrutacja"
+      description: "Pomagam firmom produkcyjnym i technologicznym znaleźć pracowników. Mogę poprowadzić cały proces lub wesprzeć Cię na wybranym etapie, od ustalenia profilu stanowiska po rozmowy z kandydatami."
+    - icon: product
+      title: MVP
+      description: "Masz pomysł na aplikację? Pomogę ustalić, które funkcje są potrzebne w pierwszej wersji, i dobrać zespół freelancerów, który ją zbuduje."
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
   title: Marcin Laskowski – Generalista HR / Rekrutacja w produkcji i IT
-  description: Marcin Laskowski. Od ponad 11 lat w branży HR. Rekrutacja w produkcji i IT oraz ochrona danych osobowych.
+  description: Marcin Laskowski. Rekrutacja dla firm produkcyjnych i technologicznych. Pomoc w ustaleniu zakresu MVP i zbudowaniu zespołu.
   locale: pl_PL
   ogImage: ''
 navigation:

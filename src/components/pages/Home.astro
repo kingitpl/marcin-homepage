@@ -1,21 +1,26 @@
 ---
+import { ArrowUpRight, Briefcase, Layers, Users } from '@lucide/astro';
 import Base from "../../layouts/Base.astro";
 import { getInfo } from '../../lib/info';
 import { getLocale } from '../../lib/i18n';
 
 const siteInfo = getInfo(getLocale(Astro.url.pathname));
+const { services } = siteInfo.home;
+const serviceItems = services?.items ?? [];
+const bookingContact = siteInfo.contacts.find(({ href }) => href.startsWith('https://cal.com/'));
+const serviceIcons = { recruitment: Users, product: Layers };
 ---
 
 <Base title={siteInfo.site.title}
       description={siteInfo.site.description}>
 
-    <section class="container mx-auto px-6 py-16 flex-grow flex flex-col justify-center">
+    <section aria-labelledby="home-heading" class:list={['container mx-auto px-6 pt-12 pb-9 md:pt-16 md:pb-11', !serviceItems.length && 'flex flex-grow flex-col justify-center']}>
         <div class="max-w-3xl mx-auto w-full" data-terminal-home>
             <p class="mb-3 font-mono text-xs text-muted-foreground"><span class="text-accent">~ $</span> whoami<span aria-hidden="true" class="blink-caret text-accent ml-0.5" data-terminal-prompt-caret>▌</span></p>
-            <h1 data-terminal-text class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">{siteInfo.home.heading}</h1>
+            <h1 id="home-heading" data-terminal-text class="mb-2 text-4xl md:text-5xl font-bold tracking-tight text-balance">{siteInfo.home.heading}</h1>
             <p data-terminal-text class="mb-4 text-lg md:text-xl text-muted-foreground">{siteInfo.role}</p>
 
-            <div data-terminal-text lang={siteInfo.home.bioLanguage} class="mb-10 space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
+            <div data-terminal-text lang={siteInfo.home.bioLanguage} class="mb-6 space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
                 {siteInfo.home.bio.trim().split(/\r?\n\s*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
             </div>
 
@@ -33,6 +38,40 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
             </div>
         </div>
     </section>
+
+    {services && serviceItems.length > 0 && (
+        <section aria-labelledby="services-heading" class="container mx-auto px-6 pb-14 md:pb-16">
+            <div class="mx-auto max-w-3xl border-t border-border/70 pt-8">
+                <h2 id="services-heading" class="mb-5 text-2xl font-bold tracking-tight sm:text-3xl">{services.heading}</h2>
+
+                <ul class="grid list-none gap-4 sm:grid-cols-2">
+                    {serviceItems.map((service) => {
+                        const Icon = (service.icon && serviceIcons[service.icon]) || Briefcase;
+                        return (
+                            <li class="rounded-xl border border-border bg-card p-5 sm:p-6">
+                                <div class="mb-4 inline-flex size-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
+                                    <Icon size={20} aria-hidden="true" />
+                                </div>
+                                <h3 class="mb-2 text-lg font-bold tracking-tight">{service.title}</h3>
+                                <p class="text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+                            </li>
+                        );
+                    })}
+                </ul>
+
+                {bookingContact && (
+                    <div class="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-accent/20 bg-accent/5 px-5 py-4 sm:px-6">
+                        <p class="text-sm text-foreground/90">{services.contactPrompt}</p>
+                        <a href={bookingContact.href} target={bookingContact.target} rel={bookingContact.rel}
+                           class="inline-flex items-center gap-2 rounded-md border border-accent/35 bg-background px-3 py-2 font-mono text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                            {services.contactLabel}
+                            <ArrowUpRight size={16} aria-hidden="true" />
+                        </a>
+                    </div>
+                )}
+            </div>
+        </section>
+    )}
 
 </Base>
 

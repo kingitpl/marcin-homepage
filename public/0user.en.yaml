@@ -4,12 +4,23 @@ home:
   heading: Laskowski Marcin
   bioLanguage: en
   bio: |-
-    I have worked in HR for more than 11 years. I currently work as an HR generalist for a manufacturing company 30 km from Poznań. Before that, I spent eight years co-building an IT recruitment agency. We placed an IT Director at Żabka and Project Managers at Volkswagen Group Polska, recruited IT specialists for a BMW hub, and built a team of more than 20 experienced developers for a US company. I also worked for one of Saudi Arabia’s leading foodtech companies.
+    I’ve worked in HR for over 11 years. I’m now an HR generalist at a manufacturing company. Before that, I spent eight years co-building an IT recruitment agency.
+  services:
+    heading: "How I can help"
+    contactPrompt: "Tell me who you’re looking for or what you want to build."
+    contactLabel: "Book a call"
+    items:
+    - icon: recruitment
+      title: "Recruitment"
+      description: "I help manufacturing and tech companies find the right people. I can run the entire hiring process or help with specific stages, from defining the role to interviewing candidates."
+    - icon: product
+      title: MVP
+      description: "Have an idea for an app? I’ll help you decide what the first version needs and find a team of freelancers to build it."
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
   title: Marcin Laskowski - HR Generalist / Talent Acquisition @ Manufacturing & IT Roles
-  description: Marcin Laskowski. Over 11 years in HR. Recruitment in manufacturing and IT, and data protection.
+  description: Marcin Laskowski. Recruitment for manufacturing and technology companies. Help defining an MVP and assembling the team to build it.
   locale: en_US
   ogImage: ''
 navigation:

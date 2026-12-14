@@ -65,6 +65,16 @@ export interface HomeContent {
     heading: string;
     bioLanguage: string;
     bio: string;
+    services?: {
+        heading: string;
+        contactPrompt: string;
+        contactLabel: string;
+        items: {
+            icon?: 'recruitment' | 'product';
+            title: string;
+            description: string;
+        }[];
+    };
 }
 
 interface PageCopy {

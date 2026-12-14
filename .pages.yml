@@ -51,6 +51,47 @@ content:
       label: Opis profilu
       type: text
       required: true
+    - name: services
+      label: Usługi
+      type: object
+      fields:
+      - name: heading
+        label: Nagłówek sekcji
+        type: string
+        required: true
+      - name: contactPrompt
+        label: Tekst obok przycisku kontaktu
+        type: string
+        required: true
+      - name: contactLabel
+        label: Etykieta przycisku kontaktu
+        type: string
+        required: true
+      - name: items
+        label: Karty usług
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Nazwa usługi
+          type: string
+          required: true
+        - name: description
+          label: Opis usługi
+          type: text
+          required: true
+        - name: icon
+          label: Ikona
+          type: select
+          options:
+            values:
+            - value: recruitment
+              label: Zespół
+            - value: product
+              label: Warstwy
   - name: navigation
     label: Nawigacja
     type: object
