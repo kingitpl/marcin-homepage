@@ -155,6 +155,9 @@ content:
     label: CV
     type: object
     fields:
+    - name: summary
+      label: Profil zawodowy
+      type: text
     - name: labels
       label: Nagłówki i etykiety
       type: object

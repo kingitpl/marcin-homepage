@@ -6,6 +6,7 @@ import { getLocale } from "../../lib/i18n";
 
 const info = getInfo(getLocale(Astro.url.pathname));
 const { resume, contacts } = info;
+const summary = resume.summary?.trim() || info.home.bio.trim();
 ---
 
 <Base title={`${info.name} - ${resume.labels.title}`}
@@ -40,7 +41,7 @@ const { resume, contacts } = info;
                     {resume.labels.summary}
                 </h2>
                 <div lang={info.home.bioLanguage} class="space-y-4 text-base md:text-lg text-foreground/85 leading-relaxed text-pretty">
-                    {info.home.bio.trim().split(/\r?\n\s*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
+                    {summary.split(/\r?\n\s*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
                 </div>
             </div>
 

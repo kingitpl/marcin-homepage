@@ -37,6 +37,7 @@ export interface SkillCategory {
 }
 
 export interface ResumeData {
+    summary?: string;
     labels: {
         title: string;
         connect: string;
