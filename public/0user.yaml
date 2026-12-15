@@ -13,15 +13,15 @@ home:
     - icon: recruitment
       title: "Rekrutacja"
       description: "Pomagam firmom produkcyjnym i technologicznym znaleźć pracowników. Mogę poprowadzić cały proces lub wesprzeć Cię na wybranym etapie, od ustalenia profilu stanowiska po rozmowy z kandydatami."
+    - icon: launch
+      title: "Zespół na start zakładu"
+      description: "Budujesz zakład produkcyjny lub usługowy w okolicach Poznania? Znam lokalny rynek pracy i pomagam polskim oraz zagranicznym firmom skompletować kluczowy zespół już na etapie budowy. Planuję rekrutację zgodnie z harmonogramem inwestycji, żeby pierwsi pracownicy mogli zacząć, gdy zakład będzie gotowy ich przyjąć."
     - icon: product
       title: MVP
       description: "Masz pomysł na aplikację, produkt cyfrowy ale chcesz uniknąć Software House? Pomogę dobrać zespół freelancerów, który zrealizuje Twój pomysł. AI trzeba jeszcze nadzorować :)"
     - icon: website
       title: "Strony www"
       description: "Wdrażam strony firmowe, blogi i strony docelowe (landing pages) w Astro lub Next.js. Dobieram framework do rodzaju treści i sposobu jej aktualizacji."
-    - icon: launch
-      title: "Zespół na start zakładu"
-      description: "Budujesz zakład produkcyjny lub usługowy w okolicach Poznania? Znam lokalny rynek pracy i pomagam polskim oraz zagranicznym firmom skompletować kluczowy zespół już na etapie budowy. Planuję rekrutację zgodnie z harmonogramem inwestycji, żeby pierwsi pracownicy mogli zacząć, gdy zakład będzie gotowy ich przyjąć."
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/

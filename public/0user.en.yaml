@@ -13,15 +13,15 @@ home:
     - icon: recruitment
       title: "Recruitment"
       description: "I help manufacturing and tech companies find the right people. I can run the entire hiring process or help with specific stages, from defining the role to interviewing candidates."
+    - icon: launch
+      title: "Hiring for a new site"
+      description: "Building a manufacturing or service facility near Poznań? I know the local job market and help Polish and international companies put together their core teams while construction is underway. I plan hiring around your project schedule so your first employees can start as soon as the site is ready for them."
     - icon: product
       title: MVP
       description: "Have an idea for an app or a digital product and want to avoid working with a software agency? I’ll help you put together a freelance team to bring your idea to life. AI still needs supervision :)"
     - icon: website
       title: "Websites"
       description: "I build company websites, blogs, and landing pages with Astro or Next.js. I choose the framework based on your content and how you plan to update it."
-    - icon: launch
-      title: "Hiring for a new site"
-      description: "Building a manufacturing or service facility near Poznań? I know the local job market and help Polish and international companies put together their core teams while construction is underway. I plan hiring around your project schedule so your first employees can start as soon as the site is ready for them."
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
