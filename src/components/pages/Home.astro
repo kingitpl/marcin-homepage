@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Briefcase, Layers, Users } from '@lucide/astro';
+import { ArrowUpRight, Briefcase, Factory, Globe, Layers, Users } from '@lucide/astro';
 import Base from "../../layouts/Base.astro";
 import { getInfo } from '../../lib/info';
 import { getLocale } from '../../lib/i18n';
@@ -8,7 +8,7 @@ const siteInfo = getInfo(getLocale(Astro.url.pathname));
 const { services } = siteInfo.home;
 const serviceItems = services?.items ?? [];
 const bookingContact = siteInfo.contacts.find(({ href }) => href.startsWith('https://cal.com/'));
-const serviceIcons = { recruitment: Users, product: Layers };
+const serviceIcons = { recruitment: Users, product: Layers, website: Globe, launch: Factory };
 ---
 
 <Base title={siteInfo.site.title}

@@ -92,6 +92,10 @@ content:
               label: Zespół
             - value: product
               label: Warstwy
+            - value: website
+              label: Strona internetowa
+            - value: launch
+              label: Zakład
   - name: navigation
     label: Nawigacja
     type: object

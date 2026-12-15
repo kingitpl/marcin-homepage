@@ -71,7 +71,7 @@ export interface HomeContent {
         contactPrompt: string;
         contactLabel: string;
         items: {
-            icon?: 'recruitment' | 'product';
+            icon?: 'recruitment' | 'product' | 'website' | 'launch';
             title: string;
             description: string;
         }[];

@@ -4,7 +4,7 @@ home:
   heading: Laskowski Marcin
   bioLanguage: pl
   bio: |-
-    Od ponad 11 lat pracuję w HR. Dziś wspieram firmę produkcyjną jako generalista HR. Wcześniej przez osiem lat współtworzyłem agencję rekrutacyjną IT - KINGIT. Współpracowałem z Volkswagen Group Polska, Żabka Polska, BMW Financial Services Polska, LKQ Polska, The Chefz, Hochland Polska, Fabres oraz kilkanastoma startupami.
+    Od ponad 11 lat pracuję w HR. Dziś wspieram firmę produkcyjną AJU POLAND jako generalista HR. Wcześniej przez osiem lat współtworzyłem agencję rekrutacyjną IT - KINGIT. Współpracowałem z Volkswagen Group Polska, Żabka Polska, BMW Financial Services Polska, LKQ Polska, The Chefz, Hochland Polska, Fabres oraz kilkanastoma startupami z różnych części świata. Gdzie tylko mogę dotykam mocno branży IT. W swojej spółce - pełna administracja usług IT, projektowanie systemów CRM, rekrutacyjnych.
   services:
     heading: "W czym mogę pomóc"
     contactPrompt: "Opowiedz mi, kogo szukasz lub co chcesz zbudować."
@@ -16,6 +16,12 @@ home:
     - icon: product
       title: MVP
       description: "Masz pomysł na aplikację, produkt cyfrowy ale chcesz uniknąć Software House? Pomogę dobrać zespół freelancerów, który zrealizuje Twój pomysł. AI trzeba jeszcze nadzorować :)"
+    - icon: website
+      title: "Strony www"
+      description: "Wdrażam strony firmowe, blogi i strony docelowe (landing pages) w Astro lub Next.js. Dobieram framework do rodzaju treści i sposobu jej aktualizacji."
+    - icon: launch
+      title: "Zespół na start zakładu"
+      description: "Budujesz zakład produkcyjny lub usługowy w okolicach Poznania? Znam lokalny rynek pracy i pomagam polskim oraz zagranicznym firmom skompletować kluczowy zespół już na etapie budowy. Planuję rekrutację zgodnie z harmonogramem inwestycji, żeby pierwsi pracownicy mogli zacząć, gdy zakład będzie gotowy ich przyjąć."
 site:
   name: Marcin Laskowski
   url: https://kingitpl.github.io/marcin-homepage/
